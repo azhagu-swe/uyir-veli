@@ -40,6 +40,14 @@ const DEFAULT_INPUT: UserInput = {
 };
 
 const STORAGE_INPUT_KEY = 'uyir-veli:input';
+const MIN_PERIMETER = 1;
+const MAX_PERIMETER = 1_000_000;
+
+function sanitizePerimeter(rawVal: unknown): number | null {
+  if (typeof rawVal !== 'number' || !Number.isFinite(rawVal)) return null;
+  if (rawVal < MIN_PERIMETER || rawVal > MAX_PERIMETER) return null;
+  return rawVal;
+}
 
 const VALID_THINAIS = new Set<ThinaiInput>([
   'Kurinji',
@@ -113,7 +121,7 @@ function parseSharedInputFromUrl(): UserInput | null {
   const rawVal = Number(params.get('p'));
   const rawUnit = params.get('u') as PerimeterUnit | null;
   const unit: PerimeterUnit = rawUnit === 'meters' ? 'meters' : 'feet';
-  const value = Number.isFinite(rawVal) && rawVal > 0 ? rawVal : 835;
+  const value = sanitizePerimeter(rawVal) ?? 835;
 
   return {
     thinai,
@@ -131,6 +139,7 @@ function loadSavedInput(): UserInput {
     const raw = window.localStorage.getItem(STORAGE_INPUT_KEY);
     if (!raw) return DEFAULT_INPUT;
     const parsed = JSON.parse(raw) as Partial<UserInput>;
+    const sanitizedPerimeter = sanitizePerimeter(parsed?.perimeter?.value);
     if (
       parsed &&
       parsed.thinai &&
@@ -142,10 +151,26 @@ function loadSavedInput(): UserInput {
       Array.isArray(parsed.threats) &&
       Array.isArray(parsed.benefits) &&
       parsed.perimeter &&
-      typeof parsed.perimeter.value === 'number' &&
+      sanitizedPerimeter !== null &&
       (parsed.perimeter.unit === 'feet' || parsed.perimeter.unit === 'meters')
     ) {
-      return parsed as UserInput;
+      const threats = parsed.threats.filter((item): item is ThreatType =>
+        VALID_THREATS.has(item)
+      );
+      const benefits = parsed.benefits.filter(
+        (item): item is SecondaryBenefit => VALID_BENEFITS.has(item)
+      );
+      return {
+        thinai: parsed.thinai,
+        soil: parsed.soil,
+        water: parsed.water,
+        threats,
+        benefits,
+        perimeter: {
+          value: sanitizedPerimeter,
+          unit: parsed.perimeter.unit,
+        },
+      };
     }
   } catch {
     // Fallback to default input if storage is corrupted

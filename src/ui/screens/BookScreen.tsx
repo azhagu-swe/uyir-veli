@@ -92,6 +92,12 @@ interface RawListItem {
 const INLINE_SOURCE =
   '(\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*\\n]+\\*|_[^_\\n]+_|`[^`]+`|\\[[^\\]]+\\]\\([^)]+\\))';
 
+export function isSafeHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (trimmed.startsWith('#')) return true;
+  return /^(https?:|mailto:)/i.test(trimmed);
+}
+
 function renderInline(
   text: string,
   keyPrefix: string,
@@ -146,18 +152,24 @@ function renderInline(
               {labelNode}
             </button>
           );
-        } else {
-          const external = /^https?:\/\//.test(href);
+        } else if (isSafeHref(href)) {
+          const external = /^https?:\/\//i.test(href.trim());
           nodes.push(
             <a
               key={key}
-              href={href}
+              href={href.trim()}
               target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
               className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand"
             >
               {labelNode}
             </a>
+          );
+        } else {
+          nodes.push(
+            <span key={key} className="text-ink-muted">
+              {labelNode}
+            </span>
           );
         }
       } else {
