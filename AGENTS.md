@@ -20,20 +20,20 @@ Stack: `React ^19.0.1` · `Vite ^8.3.0` · `TypeScript ^7.0.2` (`strict`) · `Ta
 - `src/types/index.ts` -> Canonical TS domain & engine contracts
 - `src/App.tsx` -> Root state, `localStorage` persistence, URL boot, `popstate` history routing
 - `src/ui/screens/` -> `HomeScreen.tsx`, `WizardScreen.tsx`, `DashboardScreen.tsx`
-- `src/ui/components/` -> `Header.tsx`, `BrandLogo.tsx`, `Modal.tsx`, `CrossSectionDiagram.tsx`, `SpeciesCard.tsx`, `PrintReport.tsx`, `PWAInstallButton.tsx`, `ThinaiIcons.tsx`
+- `src/ui/components/` -> `Header.tsx`, `SettingsModal.tsx`, `BrandLogo.tsx`, `Modal.tsx`, `CrossSectionDiagram.tsx`, `SpeciesCard.tsx`, `PrintReport.tsx`, `PWAInstallButton.tsx`, `ThinaiIcons.tsx`
 - `src/hooks/` -> `useOnlineStatus.ts`, `usePWAInstall.ts`
-- `src/i18n/` -> `ta.json` (canonical schema), `en.json`, `index.ts`
+- `src/i18n/` -> `en.json` (canonical fallback base), `ta.json`, `index.ts`, `I18nContext.tsx`
 - `src/utils/printExport.ts` -> `window.print()`, JSON export, localized date
 - `src/index.css` -> Tailwind v4 `@theme` semantic tokens, `.tactile-press`, `@media print`
 - `data/` -> `plants.json` (31 species, `BF_001`–`BF_031`), `rules.json` (5 Thinais, 5 alerts, mitigations)
 - `schemas/plant.schema.json` -> Draft-07 JSON Schema enforced by `scripts/validate-data.ts`
-- `tests/engine/recommend.test.ts` -> 7 Vitest invariant tests
+- `tests/` -> `engine/recommend.test.ts` (7 invariant tests), `i18n/i18n.test.ts` (4 i18n parity/fallback tests)
 
 ## Strict Invariants & Conventions
 - **Pure Engine:** `src/engine/*` must NEVER import React, DOM, `window`, or `document`; keep all outputs deterministic.
 - **Agronomic Guardrails:** `High_Waterlogged` rejects `waterlogging_tolerance===false`; `Zero_Rainfed` allows only `water_requirement==='Zero_to_Low'`; `Sandy_Saline` checks `salinity_tolerance!=='None'`; *Prosopis juliflora* & *Lantana camara* are schema-banned.
 - **Design Tokens & Primitives:** Use `@theme` classes (`bg-brand`, `text-earth`, `text-turmeric`, `bg-surface`) from `src/index.css`; wrap dialogs in `src/ui/components/Modal.tsx`; keep `src/ui/components/BrandLogo.tsx` gradient IDs `useId()`-scoped.
-- **i18n Parity:** `src/i18n/index.ts:Dictionary` derives from `ta.json`; add every new key to both `ta.json` and `en.json`.
+- **i18n Parity:** `src/i18n/index.ts:Dictionary` derives from `en.json` with `mergeWithFallback`; add every new key to both `en.json` and `ta.json` (`tests/i18n/i18n.test.ts` enforces parity).
 - **Unused Template Deps:** `@google/genai`, `express`, `dotenv`, `motion` in `package.json` are unused in `src/`; do not wire backend/AI calls unless explicitly asked.
 - **Pre-PR Gate:** Run `npm run validate:data`, `npx vitest run --configLoader native`, `npm run lint`, and `npm run build`.
 

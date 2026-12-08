@@ -271,7 +271,7 @@ export const WizardScreen: React.FC<WizardScreenProps> = ({
         {/* Interactive 2-Step Segmented Tabs */}
         <div
           role="tablist"
-          aria-label="Wizard steps"
+          aria-label={t.wizard.wizardStepsAria}
           className="inline-flex items-center rounded-lg border border-stone-200 bg-white p-1"
         >
           <button
@@ -549,7 +549,7 @@ export const WizardScreen: React.FC<WizardScreenProps> = ({
                 {/* Feet / Meters Unit Toggle */}
                 <div
                   role="group"
-                  aria-label="Perimeter unit"
+                  aria-label={t.wizard.perimeterUnitAria}
                   className="inline-flex rounded-xl border border-stone-200 bg-stone-100 p-1 shrink-0"
                 >
                   <button

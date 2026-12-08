@@ -26,7 +26,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
     {
       key: 'Outer_Layer' as FenceLayer,
       tier: result.tiers.outer,
-      heightLabel: lang === 'ta' ? '4–8 அடி முள் அரண்' : '4–8 ft Thorny Barrier',
+      heightLabel: t.diagram.outerHeight,
       accentColor: '#A0522D',
       bgTint: 'bg-[#A0522D]/6',
       borderActive: 'border-[#A0522D] ring-1 ring-[#A0522D]',
@@ -35,7 +35,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
     {
       key: 'Core_Layer' as FenceLayer,
       tier: result.tiers.core,
-      heightLabel: lang === 'ta' ? '15–30 அடி காற்று மரம்' : '15–30 ft Windbreak Trees',
+      heightLabel: t.diagram.coreHeight,
       accentColor: '#1B5E20',
       bgTint: 'bg-[#1B5E20]/6',
       borderActive: 'border-[#1B5E20] ring-1 ring-[#1B5E20]',
@@ -44,7 +44,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
     {
       key: 'Inner_Layer' as FenceLayer,
       tier: result.tiers.inner,
-      heightLabel: lang === 'ta' ? '3–5 அடி மூலிகை / தீவனம்' : '3–5 ft Functional Strip',
+      heightLabel: t.diagram.innerHeight,
       accentColor: '#B45309',
       bgTint: 'bg-amber-50/70',
       borderActive: 'border-[#B45309] ring-1 ring-[#B45309]',
@@ -182,7 +182,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               fill="#7C2D12"
               textAnchor="middle"
             >
-              1. {lang === 'ta' ? 'வெளிப்புற அடுக்கு' : 'Outer Defense'}
+              1. {t.diagram.outerShort}
             </text>
             <text
               x="142"
@@ -196,9 +196,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
                 ? lang === 'ta'
                   ? result.tiers.outer.recommendations[0].plant.tamil_name
                   : result.tiers.outer.recommendations[0].plant.english_name.split('/')[0].trim()
-                : lang === 'ta'
-                  ? 'மண் வரப்பு'
-                  : 'Raised Bund'}
+                : t.diagram.raisedBund}
             </text>
           </g>
 
@@ -266,7 +264,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               fill="#14532D"
               textAnchor="middle"
             >
-              2. {lang === 'ta' ? 'நடு அடுக்கு (மரம்)' : 'Core Structural'}
+              2. {t.diagram.coreShort}
             </text>
             <text
               x="363"
@@ -280,9 +278,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
                 ? lang === 'ta'
                   ? result.tiers.core.recommendations[0].plant.tamil_name
                   : result.tiers.core.recommendations[0].plant.english_name.split('/')[0].trim()
-                : lang === 'ta'
-                  ? 'வரப்பு தயாரிப்பு'
-                  : 'Bund Prep'}
+                : t.diagram.bundPrep}
             </text>
           </g>
 
@@ -333,7 +329,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               fill="#92400E"
               textAnchor="middle"
             >
-              3. {lang === 'ta' ? 'உட்புற அடுக்கு' : 'Inner Functional'}
+              3. {t.diagram.innerShort}
             </text>
             <text
               x="569"
@@ -347,9 +343,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
                 ? lang === 'ta'
                   ? result.tiers.inner.recommendations[0].plant.tamil_name
                   : result.tiers.inner.recommendations[0].plant.english_name.split('/')[0].trim()
-                : lang === 'ta'
-                  ? 'வடிகால் வரப்பு'
-                  : 'Raised Bund'}
+                : t.diagram.raisedBund}
             </text>
           </g>
 
@@ -369,7 +363,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               fill="#57534E"
               textAnchor="middle"
             >
-              {lang === 'ta' ? 'வடிகால்' : 'Trench'}
+              {t.diagram.trench}
             </text>
 
             {/* Main Crop Stalks */}
@@ -391,7 +385,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               fill="#1B5E20"
               textAnchor="middle"
             >
-              {lang === 'ta' ? 'பயிர் வயல்' : 'Main Crop'}
+              {t.diagram.mainCrop}
             </text>
             <text
               x="756"
@@ -432,9 +426,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
                 {tier.is_empty ? (
                   <span className="inline-flex items-center gap-1 text-turmeric font-medium">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    {lang === 'ta'
-                      ? 'நிலத் தயாரிப்பு தேவை'
-                      : 'Bund prep advised'}
+                    {t.diagram.bundPrepAdvised}
                   </span>
                 ) : (
                   tier.recommendations

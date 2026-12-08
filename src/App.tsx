@@ -4,9 +4,8 @@ import rulesData from '../data/rules.json';
 import { generateBioFencePlan } from './engine/recommend.ts';
 import { useOnlineStatus } from './hooks/useOnlineStatus.ts';
 import { usePWAInstall } from './hooks/usePWAInstall.ts';
-import { getDictionary } from './i18n/index.ts';
+import { useI18n } from './i18n/I18nContext.tsx';
 import type {
-  Language,
   PerimeterUnit,
   PlantSpecies,
   RecommendationResult,
@@ -39,7 +38,6 @@ const DEFAULT_INPUT: UserInput = {
   },
 };
 
-const STORAGE_LANG_KEY = 'uyir-veli:lang';
 const STORAGE_INPUT_KEY = 'uyir-veli:input';
 
 const VALID_THINAIS = new Set<ThinaiInput>([
@@ -83,17 +81,6 @@ const VALID_BENEFITS = new Set<SecondaryBenefit>([
   'Fuelwood',
   'Zero_Maintenance',
 ]);
-
-function loadInitialLang(): Language {
-  if (typeof window === 'undefined') return 'ta';
-  try {
-    const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
-    if (saved === 'en' || saved === 'ta') return saved;
-  } catch {
-    // Ignore storage access failures in restricted browsing modes
-  }
-  return 'ta';
-}
 
 function parseSharedInputFromUrl(): UserInput | null {
   if (typeof window === 'undefined') return null;
@@ -171,7 +158,7 @@ export default function App() {
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
 
-  const [lang, setLang] = useState<Language>(loadInitialLang);
+  const { lang, t, format } = useI18n();
   const [wizardStep, setWizardStep] = useState<1 | 2>(1);
   const [screen, setScreen] = useState<AppScreen>(() => {
     if (sharedUrlInput || isAutostart) return 'dashboard';
@@ -201,18 +188,8 @@ export default function App() {
 
   const isOnline = useOnlineStatus();
   const { swReady } = usePWAInstall();
-  const t = useMemo(() => getDictionary(lang), [lang]);
   const hasPlanRef = useRef(!!plan);
   hasPlanRef.current = !!plan;
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    try {
-      window.localStorage.setItem(STORAGE_LANG_KEY, lang);
-    } catch {
-      // Ignore storage failures
-    }
-  }, [lang]);
 
   useEffect(() => {
     try {
@@ -307,14 +284,11 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-surface text-stone-900">
       <Header
-        lang={lang}
-        onLangChange={setLang}
         screen={screen}
         hasPlan={!!plan}
         onNavigate={handleNavigate}
         isOnline={isOnline}
         swReady={swReady}
-        t={t}
       />
 
       <div className="flex-1">
@@ -367,10 +341,7 @@ export default function App() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
           <span>
             {t.app.title} ({t.app.subtitle}) ·{' '}
-            {CANONICAL_PLANTS.length}{' '}
-            {lang === 'ta'
-              ? 'சரிபார்க்கப்பட்ட தமிழகத் தாவரங்கள்'
-              : 'verified Tamil Nadu species'}
+            {format(t.app.speciesFooter, { count: CANONICAL_PLANTS.length })}
           </span>
           <span>MIT License · Botanical Dataset CC BY-SA 4.0</span>
         </div>

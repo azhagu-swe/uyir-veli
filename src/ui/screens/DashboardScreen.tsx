@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { Dictionary } from '../../i18n/index.ts';
+import { useI18n } from '../../i18n/I18nContext.tsx';
 import type {
   FenceLayer,
   Language,
@@ -74,6 +75,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onEditInputs,
   onStartOver,
 }) => {
+  const { format } = useI18n();
   const [activeLayer, setActiveLayer] = useState<FenceLayer | null>(null);
   const [showJsonModal, setShowJsonModal] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
@@ -379,8 +381,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   0{idx + 1}. {lang === 'ta' ? tier.title_ta : tier.title_en}
                 </h3>
                 <span className="text-xs text-stone-500 tabular-nums">
-                  {tier.recommendations.length}{' '}
-                  {lang === 'ta' ? 'இனங்கள்' : 'species'}
+                  {format(t.dashboard.speciesCount, {
+                    count: tier.recommendations.length,
+                  })}
                 </span>
               </div>
 

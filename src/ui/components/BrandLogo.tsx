@@ -296,7 +296,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             fill={strokeLight}
             letterSpacing="1"
           >
-            இட்டேரி
+            உயிர் வேலி
           </text>
           <text
             x="250"
@@ -308,7 +308,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             fill={strokeGold}
             letterSpacing="4"
           >
-            ITTERI • AINTHINAI ENGINE
+            UYIR VELI • AINTHINAI ENGINE
           </text>
           <text
             x="250"

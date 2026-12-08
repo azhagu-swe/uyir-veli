@@ -37,6 +37,17 @@
   }
 }
 
+/* Tamil script has taller vowel ascenders/descenders than Latin glyphs */
+html[lang="ta"] body {
+  line-height: 1.65;
+}
+
+html[lang="ta"] button,
+html[lang="ta"] input,
+html[lang="ta"] select {
+  line-height: 1.5;
+}
+
 .tactile-press {
   transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 150ms ease,

@@ -11,12 +11,29 @@
     "iosGuideTitle": "Install on iPhone / iPad",
     "iosGuideStep1": "1. Tap the Share button in the Safari toolbar.",
     "iosGuideStep2": "2. Scroll down and tap 'Add to Home Screen'.",
-    "close": "Close"
+    "close": "Close",
+    "speciesFooter": "{{count}} verified Tamil Nadu species"
   },
   "nav": {
     "home": "Thinai",
     "wizard": "Land Details",
-    "blueprint": "Blueprint"
+    "blueprint": "Blueprint",
+    "primaryNavAria": "Primary navigation",
+    "mobileNavAria": "Mobile navigation",
+    "languageSwitcherAria": "Language switcher"
+  },
+  "settings": {
+    "title": "Settings",
+    "buttonLabel": "Open language and app settings",
+    "languageHeading": "Language / மொழி",
+    "languageDesc": "Choose your preferred display language. Changes apply immediately and are saved on this device.",
+    "englishOption": "English",
+    "englishSub": "International English interface with botanical names",
+    "tamilOption": "தமிழ் (Tamil)",
+    "tamilSub": "தமிழ் இடைமுகம் மற்றும் அச்சு அறிக்கை (Tamil UI & A4 Print)",
+    "autoDetectHint": "First-visit language automatically follows your browser settings.",
+    "resetLanguage": "Match Browser Language",
+    "activeLabel": "Active"
   },
   "home": {
     "kicker": "Ainthinai Agroecology & Living Boundaries",
@@ -61,7 +78,9 @@
     "preset5Acre": "5 Acres (≈ 1,867 ft)",
     "generateCta": "Generate Bio-Fence Plan",
     "errorNoThreat": "Please select at least one primary protection threat.",
-    "errorPerimeter": "Perimeter must be a valid number greater than 0."
+    "errorPerimeter": "Perimeter must be a valid number greater than 0.",
+    "wizardStepsAria": "Wizard steps",
+    "perimeterUnitAria": "Perimeter unit"
   },
   "soils": {
     "Red_Soil": {
@@ -184,6 +203,20 @@
     "printDate": "Generated Date",
     "printFarmerInputs": "Land & Protection Profile",
     "printChecklistNote": "Check off each planting material as you source cuttings or saplings from local nurseries.",
-    "printFooter": "Uyir Veli (உயிர் வேலிகள்) — Open-Source Ainthinai Agroecology Knowledge Base · uyir-veli.org"
+    "printFooter": "Uyir Veli (உயிர் வேலிகள்) — Open-Source Ainthinai Agroecology Knowledge Base · uyir-veli.org",
+    "speciesCount": "{{count}} species"
+  },
+  "diagram": {
+    "outerHeight": "4–8 ft Thorny Barrier",
+    "coreHeight": "15–30 ft Windbreak Trees",
+    "innerHeight": "3–5 ft Functional Strip",
+    "outerShort": "Outer Defense",
+    "coreShort": "Core Structural",
+    "innerShort": "Inner Functional",
+    "trench": "Trench",
+    "mainCrop": "Main Crop",
+    "raisedBund": "Raised Bund",
+    "bundPrep": "Bund Prep",
+    "bundPrepAdvised": "Bund prep advised"
   }
 }

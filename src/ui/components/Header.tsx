@@ -1,33 +1,30 @@
-import React from 'react';
-import { CloudCheck, WifiOff } from 'lucide-react';
-import type { Dictionary } from '../../i18n/index.ts';
-import type { Language } from '../../types/index.ts';
+import React, { useState } from 'react';
+import { CloudCheck, Settings, WifiOff } from 'lucide-react';
+import { useI18n } from '../../i18n/I18nContext.tsx';
 import { BrandLogo } from './BrandLogo.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
+import { SettingsModal } from './SettingsModal.tsx';
 
 export type AppScreen = 'home' | 'wizard' | 'dashboard';
 
 interface HeaderProps {
-  lang: Language;
-  onLangChange: (lang: Language) => void;
   screen: AppScreen;
   hasPlan: boolean;
   onNavigate: (target: AppScreen) => void;
   isOnline: boolean;
   swReady: boolean;
-  t: Dictionary;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  lang,
-  onLangChange,
   screen,
   hasPlan,
   onNavigate,
   isOnline,
   swReady,
-  t,
 }) => {
+  const { lang, setLang, t } = useI18n();
+  const [showSettings, setShowSettings] = useState(false);
+
   const statusLabel = !isOnline
     ? t.app.offlineMode
     : swReady
@@ -51,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 2: Step navigation + subtle offline readiness */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={t.nav.primaryNavAria}
           className="hidden md:flex items-center gap-6 text-sm font-medium"
         >
           <button
@@ -109,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </nav>
 
-        {/* Zone 3: Language Switcher + PWA Install Action */}
+        {/* Zone 3: Language Switcher + Settings + PWA Install Action */}
         <div className="flex items-center gap-2 shrink-0">
           <span
             className="md:hidden inline-flex items-center justify-center text-stone-500"
@@ -131,14 +128,14 @@ export const Header: React.FC<HeaderProps> = ({
           <PWAInstallButton t={t} />
           <div
             role="group"
-            aria-label="Language switcher"
+            aria-label={t.nav.languageSwitcherAria}
             className="inline-flex items-center rounded-lg border border-stone-200 bg-white p-0.5"
           >
             <button
               type="button"
-              onClick={() => onLangChange('ta')}
+              onClick={() => setLang('ta')}
               aria-pressed={lang === 'ta'}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
+              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
                 lang === 'ta'
                   ? 'bg-brand text-white'
                   : 'text-stone-700 hover:text-stone-950'
@@ -148,9 +145,9 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onLangChange('en')}
+              onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
+              className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
                 lang === 'en'
                   ? 'bg-brand text-white'
                   : 'text-stone-700 hover:text-stone-950'
@@ -159,19 +156,28 @@ export const Header: React.FC<HeaderProps> = ({
               English
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowSettings(true)}
+            aria-label={t.settings.buttonLabel}
+            title={t.settings.title}
+            className="tactile-press inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand min-h-[40px] min-w-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <Settings className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
       {/* Mobile Step Navigation Bar (< md) */}
       <nav
-        aria-label="Mobile navigation"
-        className="md:hidden border-t border-stone-200/80 bg-white/90 px-2 py-1 grid grid-cols-3 gap-1 text-xs font-medium"
+        aria-label={t.nav.mobileNavAria}
+        className="md:hidden border-t border-stone-200/80 bg-white/90 px-2 py-1.5 grid grid-cols-3 gap-1 text-xs font-medium"
       >
         <button
           type="button"
           onClick={() => onNavigate('home')}
           aria-current={screen === 'home' ? 'step' : undefined}
-          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+          className={`rounded-lg py-2 px-2 text-center leading-snug truncate transition-colors min-h-[38px] ${
             screen === 'home'
               ? 'bg-brand/10 text-brand font-bold'
               : 'text-stone-600 hover:text-stone-900'
@@ -183,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={() => onNavigate('wizard')}
           aria-current={screen === 'wizard' ? 'step' : undefined}
-          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+          className={`rounded-lg py-2 px-2 text-center leading-snug truncate transition-colors min-h-[38px] ${
             screen === 'wizard'
               ? 'bg-brand/10 text-brand font-bold'
               : 'text-stone-600 hover:text-stone-900'
@@ -196,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => hasPlan && onNavigate('dashboard')}
           disabled={!hasPlan}
           aria-current={screen === 'dashboard' ? 'step' : undefined}
-          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+          className={`rounded-lg py-2 px-2 text-center leading-snug truncate transition-colors min-h-[38px] ${
             screen === 'dashboard'
               ? 'bg-brand/10 text-brand font-bold'
               : hasPlan
@@ -220,6 +226,11 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </div>
       )}
+
+      <SettingsModal
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
+      />
     </header>
   );
 };
