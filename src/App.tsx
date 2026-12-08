@@ -283,7 +283,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-stone-900">
+    <div className="min-h-screen flex flex-col bg-primary text-ink transition-colors duration-200">
       <Header
         screen={screen}
         hasPlan={!!plan}
@@ -342,8 +342,8 @@ export default function App() {
         )}
       </div>
 
-      <footer className="no-print border-t border-stone-200 bg-white mt-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <footer className="no-print border-t border-subtle bg-elevated mt-12 transition-colors duration-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
           <span>
             {t.app.title} ({t.app.subtitle}) ·{' '}
             {format(t.app.speciesFooter, { count: CANONICAL_PLANTS.length })}

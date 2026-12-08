@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CloudCheck, Settings, WifiOff } from 'lucide-react';
+import { CloudCheck, Palette, Settings, WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext.tsx';
+import { useTheme } from '../../theme/ThemeContext.tsx';
 import { BrandLogo } from './BrandLogo.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
 import { SettingsModal } from './SettingsModal.tsx';
@@ -23,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   swReady,
 }) => {
   const { lang, setLang, t } = useI18n();
+  const { theme, cycleTheme } = useTheme();
   const [showSettings, setShowSettings] = useState(false);
 
   const statusLabel = !isOnline
@@ -32,13 +34,13 @@ export const Header: React.FC<HeaderProps> = ({
       : t.app.cachingOffline;
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-stone-200 bg-surface/95 backdrop-blur-sm">
+    <header className="no-print sticky top-0 z-30 border-b border-subtle bg-primary/95 backdrop-blur-sm transition-colors duration-200">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 h-16">
         {/* Zone 1: Brand wordmark (single-line) */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="tactile-press inline-flex items-center gap-2.5 text-left text-stone-900 hover:text-brand whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-lg"
+          className="tactile-press inline-flex items-center gap-2.5 text-left text-ink hover:text-accent whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-lg"
         >
           <BrandLogo className="h-9 w-9 shrink-0 rounded-full" compact decorative />
           <span className="text-base sm:text-lg font-bold tracking-tight">
@@ -140,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             role="group"
             aria-label={t.nav.languageSwitcherAria}
-            className="inline-flex items-center rounded-lg border border-stone-200 bg-white p-0.5"
+            className="inline-flex items-center rounded-lg border border-subtle bg-elevated p-0.5"
           >
             <button
               type="button"
@@ -148,8 +150,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-pressed={lang === 'ta'}
               className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
                 lang === 'ta'
-                  ? 'bg-brand text-white'
-                  : 'text-stone-700 hover:text-stone-950'
+                  ? 'bg-accent text-white'
+                  : 'text-ink-secondary hover:text-ink'
               }`}
             >
               தமிழ்
@@ -160,8 +162,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-pressed={lang === 'en'}
               className={`px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
                 lang === 'en'
-                  ? 'bg-brand text-white'
-                  : 'text-stone-700 hover:text-stone-950'
+                  ? 'bg-accent text-white'
+                  : 'text-ink-secondary hover:text-ink'
               }`}
             >
               English
@@ -169,10 +171,19 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <button
             type="button"
+            onClick={cycleTheme}
+            aria-label={`${t.settings.quickThemeAria}: ${t.settings.themes[theme].label}`}
+            title={`${t.settings.themes[theme].label} — ${t.settings.quickThemeAria}`}
+            className="tactile-press inline-flex items-center justify-center rounded-lg border border-subtle bg-elevated text-ink-secondary hover:border-accent hover:text-accent min-h-[40px] min-w-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Palette className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             onClick={() => setShowSettings(true)}
             aria-label={t.settings.buttonLabel}
             title={t.settings.title}
-            className="tactile-press inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand min-h-[40px] min-w-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="tactile-press inline-flex items-center justify-center rounded-lg border border-subtle bg-elevated text-ink-secondary hover:border-accent hover:text-accent min-h-[40px] min-w-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Settings className="w-4 h-4" aria-hidden="true" />
           </button>

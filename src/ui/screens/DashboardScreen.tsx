@@ -192,7 +192,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   return (
     <main className="no-print mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10 space-y-8">
       {/* Top Summary Banner & Action Bar */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-subtle bg-elevated p-5 sm:p-6 transition-colors duration-200">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
           <div className="flex items-start gap-4 min-w-0 flex-1">
             <ThinaiIllustration
@@ -201,7 +201,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <h1 className="text-xl sm:text-2xl font-bold text-stone-900">
+                <h1 className="text-xl sm:text-2xl font-bold text-ink">
                   {lang === 'ta'
                     ? thinaiMeta.tamil_name
                     : thinaiMeta.english_name}
@@ -425,21 +425,21 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       {/* Section C: Bill of Materials (BOM) Summary Table */}
       <section
         aria-labelledby="bom-heading"
-        className="rounded-2xl border border-stone-200 bg-white overflow-hidden"
+        className="rounded-2xl border border-subtle bg-elevated overflow-hidden transition-colors duration-200"
       >
-        <div className="p-5 sm:p-6 border-b border-stone-200 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="p-5 sm:p-6 border-b border-subtle flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h2
               id="bom-heading"
-              className="text-lg sm:text-xl font-bold text-stone-900"
+              className="text-lg sm:text-xl font-bold text-ink"
             >
               {t.dashboard.bomTitle}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-stone-600">
+            <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
               {t.dashboard.bomSubtitle}
             </p>
           </div>
-          <div className="text-xs font-medium text-stone-500 tabular-nums">
+          <div className="text-xs font-medium text-ink-muted tabular-nums">
             {t.dashboard.totalUnitsNote}: {bomRows.length} ·{' '}
             {result.perimeter_ft.toLocaleString('en-IN')} {t.dashboard.feetUnit}
           </div>

@@ -65,21 +65,21 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
   return (
     <section
       aria-labelledby="cross-section-heading"
-      className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6"
+      className="rounded-2xl border border-subtle bg-elevated p-5 sm:p-6 transition-colors duration-200"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <h2
             id="cross-section-heading"
-            className="text-lg sm:text-xl font-bold text-stone-900"
+            className="text-lg sm:text-xl font-bold text-ink"
           >
             {t.dashboard.diagramTitle}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-stone-600">
+          <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
             {t.dashboard.diagramSubtitle}
           </p>
         </div>
-        <div className="text-xs text-stone-500 whitespace-nowrap">
+        <div className="text-xs text-ink-muted whitespace-nowrap">
           {t.dashboard.outsideLabel} → {t.dashboard.cropFieldLabel}
         </div>
       </div>
@@ -89,7 +89,7 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
       </p>
 
       {/* Architectural SVG Elevation Transect */}
-      <div className="mt-2 sm:mt-5 overflow-x-auto rounded-xl border border-stone-200 bg-surface p-3 sm:p-4">
+      <div className="mt-2 sm:mt-5 overflow-x-auto rounded-xl border border-subtle bg-secondary p-3 sm:p-4">
         <svg
           viewBox="0 0 860 234"
           role="img"
@@ -409,20 +409,20 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
               key={key}
               type="button"
               onClick={() => onSelectLayer(key)}
-              className={`tactile-press text-left rounded-xl border p-4 min-h-[104px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              className={`tactile-press text-left rounded-xl border p-4 min-h-[104px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
-                  ? borderActive + ' bg-surface'
-                  : 'border-stone-200 bg-white hover:border-stone-400'
+                  ? borderActive + ' bg-secondary'
+                  : 'border-subtle bg-elevated hover:border-strong'
               }`}
             >
-              <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
+              <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                 <span className="font-mono font-semibold">{num}</span>
                 <span>{heightLabel}</span>
               </div>
-              <div className="mt-1.5 text-sm font-bold text-stone-900">
+              <div className="mt-1.5 text-sm font-bold text-ink">
                 {lang === 'ta' ? tier.title_ta : tier.title_en}
               </div>
-              <div className="mt-2 text-xs text-stone-600">
+              <div className="mt-2 text-xs text-ink-secondary">
                 {tier.is_empty ? (
                   <span className="inline-flex items-center gap-1 text-turmeric font-medium">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

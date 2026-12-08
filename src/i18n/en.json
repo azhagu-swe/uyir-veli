@@ -34,7 +34,16 @@
     "tamilSub": "தமிழ் இடைமுகம் மற்றும் அச்சு அறிக்கை (Tamil UI & A4 Print)",
     "autoDetectHint": "First-visit language automatically follows your browser settings.",
     "resetLanguage": "Match Browser Language",
-    "activeLabel": "Active"
+    "activeLabel": "Active",
+    "themeHeading": "Appearance & Theme",
+    "themeDesc": "Switch between daylight, studio dark, warm reading paper, or deep OLED midnight.",
+    "quickThemeAria": "Switch color theme",
+    "themes": {
+      "light": { "label": "Light", "desc": "Crisp daylight" },
+      "dark": { "label": "Dark", "desc": "Balanced studio" },
+      "paper": { "label": "Paper", "desc": "Warm e-ink" },
+      "abyss": { "label": "Abyss", "desc": "OLED midnight" }
+    }
   },
   "home": {
     "kicker": "Ainthinai Agroecology & Living Boundaries",

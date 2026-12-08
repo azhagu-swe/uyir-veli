@@ -28,45 +28,45 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({
   const { plant, score, bom, matched_threats, matched_benefits } = recommendation;
 
   return (
-    <article className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+    <article className="rounded-xl border border-subtle bg-elevated overflow-hidden transition-colors duration-200">
       <button
         type="button"
         aria-expanded={expanded}
         onClick={() => setExpanded((prev) => !prev)}
-        className="tactile-press w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-stone-50/70 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand"
+        className="tactile-press w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-            <h4 className="text-base sm:text-lg font-bold text-stone-900">
+            <h4 className="text-base sm:text-lg font-bold text-ink">
               {lang === 'ta' ? plant.tamil_name : plant.english_name}
             </h4>
-            <span className="font-botanical text-xs sm:text-sm text-stone-500">
+            <span className="font-botanical text-xs sm:text-sm text-ink-muted">
               {plant.botanical_name}
             </span>
           </div>
 
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-ink-muted">
             {lang === 'ta' ? plant.english_name : plant.tamil_name} ·{' '}
             {plant.family}
           </p>
 
           {/* Unboxed clean metadata strip with tabular numerals */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-stone-700 tabular-nums">
-            <span className="font-semibold text-brand">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-ink-secondary tabular-nums">
+            <span className="font-semibold text-accent">
               {bom.total_units_needed.toLocaleString('en-IN')}{' '}
               {lang === 'ta' ? bom.unit_label_ta : bom.unit_label_en}
             </span>
-            <span className="text-stone-300" aria-hidden="true">
+            <span className="text-strong" aria-hidden="true">
               ·
             </span>
             <span>
               {bom.spacing_ft} {t.dashboard.ftSpacing} × {bom.rows}{' '}
               {t.dashboard.rowsLabel}
             </span>
-            <span className="text-stone-300" aria-hidden="true">
+            <span className="text-strong" aria-hidden="true">
               ·
             </span>
-            <span className="text-stone-600">
+            <span className="text-ink-secondary">
               {t.dashboard.matchScore}: {score}%
             </span>
           </div>

@@ -71,10 +71,10 @@ export const Modal: React.FC<ModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-2xl border border-stone-200 bg-white shadow-xl flex flex-col max-h-[85vh] overflow-hidden`}
+        className={`w-full ${maxWidthClass} rounded-2xl border border-subtle bg-elevated text-ink shadow-xl flex flex-col max-h-[85vh] overflow-hidden transition-colors duration-200`}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-5 py-4">
-          <h3 id={titleId} className="text-base font-bold text-stone-900">
+        <div className="flex items-center justify-between gap-4 border-b border-subtle px-5 py-4">
+          <h3 id={titleId} className="text-base font-bold text-ink">
             {title}
           </h3>
           <div className="flex items-center gap-2 shrink-0">
@@ -84,7 +84,7 @@ export const Modal: React.FC<ModalProps> = ({
               type="button"
               aria-label={closeLabel}
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors min-h-[36px] min-w-[36px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex items-center justify-center rounded-lg p-2 text-ink-muted hover:bg-secondary hover:text-ink transition-colors min-h-[36px] min-w-[36px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
