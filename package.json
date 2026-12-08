@@ -10,7 +10,7 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "validate:data": "tsx scripts/validate-data.ts",
-    "test": "vitest run"
+    "test": "vitest run --configLoader native"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -26,7 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
