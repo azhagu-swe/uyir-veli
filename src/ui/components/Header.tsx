@@ -1,0 +1,225 @@
+import React from 'react';
+import { CloudCheck, WifiOff } from 'lucide-react';
+import type { Dictionary } from '../../i18n/index.ts';
+import type { Language } from '../../types/index.ts';
+import { BrandLogo } from './BrandLogo.tsx';
+import { PWAInstallButton } from './PWAInstallButton.tsx';
+
+export type AppScreen = 'home' | 'wizard' | 'dashboard';
+
+interface HeaderProps {
+  lang: Language;
+  onLangChange: (lang: Language) => void;
+  screen: AppScreen;
+  hasPlan: boolean;
+  onNavigate: (target: AppScreen) => void;
+  isOnline: boolean;
+  swReady: boolean;
+  t: Dictionary;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  lang,
+  onLangChange,
+  screen,
+  hasPlan,
+  onNavigate,
+  isOnline,
+  swReady,
+  t,
+}) => {
+  const statusLabel = !isOnline
+    ? t.app.offlineMode
+    : swReady
+      ? t.app.offlineReady
+      : t.app.cachingOffline;
+
+  return (
+    <header className="no-print sticky top-0 z-30 border-b border-stone-200 bg-surface/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 h-16">
+        {/* Zone 1: Brand wordmark (single-line) */}
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="tactile-press inline-flex items-center gap-2.5 text-left text-stone-900 hover:text-brand whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded-lg"
+        >
+          <BrandLogo className="h-9 w-9 shrink-0 rounded-full" compact decorative />
+          <span className="text-base sm:text-lg font-bold tracking-tight">
+            {t.app.title}
+          </span>
+        </button>
+
+        {/* Zone 2: Step navigation + subtle offline readiness */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 text-sm font-medium"
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
+              screen === 'home'
+                ? 'text-brand font-semibold underline underline-offset-8 decoration-2'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {t.nav.home}
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('wizard')}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
+              screen === 'wizard'
+                ? 'text-brand font-semibold underline underline-offset-8 decoration-2'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {t.nav.wizard}
+          </button>
+          <button
+            type="button"
+            onClick={() => hasPlan && onNavigate('dashboard')}
+            disabled={!hasPlan}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
+              screen === 'dashboard'
+                ? 'text-brand font-semibold underline underline-offset-8 decoration-2'
+                : hasPlan
+                  ? 'text-stone-600 hover:text-stone-900'
+                  : 'text-stone-400 cursor-not-allowed'
+            }`}
+          >
+            {t.nav.blueprint}
+          </button>
+          <span
+            className="inline-flex items-center gap-1.5 text-xs text-stone-500 whitespace-nowrap shrink-0 pl-2 border-l border-stone-200"
+            title={statusLabel}
+          >
+            {isOnline ? (
+              <CloudCheck
+                className={`w-3.5 h-3.5 ${swReady ? 'text-brand' : 'text-stone-400'}`}
+                aria-hidden="true"
+              />
+            ) : (
+              <WifiOff
+                className="w-3.5 h-3.5 text-turmeric"
+                aria-hidden="true"
+              />
+            )}
+            <span>{isOnline ? (swReady ? t.app.offlineReady : t.app.cachingOffline) : t.app.offlineMode}</span>
+          </span>
+        </nav>
+
+        {/* Zone 3: Language Switcher + PWA Install Action */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className="md:hidden inline-flex items-center justify-center text-stone-500"
+            title={statusLabel}
+            aria-label={statusLabel}
+          >
+            {isOnline ? (
+              <CloudCheck
+                className={`w-4 h-4 ${swReady ? 'text-brand' : 'text-stone-400'}`}
+                aria-hidden="true"
+              />
+            ) : (
+              <WifiOff
+                className="w-4 h-4 text-turmeric"
+                aria-hidden="true"
+              />
+            )}
+          </span>
+          <PWAInstallButton t={t} />
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex items-center rounded-lg border border-stone-200 bg-white p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => onLangChange('ta')}
+              aria-pressed={lang === 'ta'}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
+                lang === 'ta'
+                  ? 'bg-brand text-white'
+                  : 'text-stone-700 hover:text-stone-950'
+              }`}
+            >
+              தமிழ்
+            </button>
+            <button
+              type="button"
+              onClick={() => onLangChange('en')}
+              aria-pressed={lang === 'en'}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
+                lang === 'en'
+                  ? 'bg-brand text-white'
+                  : 'text-stone-700 hover:text-stone-950'
+              }`}
+            >
+              English
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Step Navigation Bar (< md) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden border-t border-stone-200/80 bg-white/90 px-2 py-1 grid grid-cols-3 gap-1 text-xs font-medium"
+      >
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          aria-current={screen === 'home' ? 'step' : undefined}
+          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+            screen === 'home'
+              ? 'bg-brand/10 text-brand font-bold'
+              : 'text-stone-600 hover:text-stone-900'
+          }`}
+        >
+          1. {t.nav.home}
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('wizard')}
+          aria-current={screen === 'wizard' ? 'step' : undefined}
+          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+            screen === 'wizard'
+              ? 'bg-brand/10 text-brand font-bold'
+              : 'text-stone-600 hover:text-stone-900'
+          }`}
+        >
+          2. {t.nav.wizard}
+        </button>
+        <button
+          type="button"
+          onClick={() => hasPlan && onNavigate('dashboard')}
+          disabled={!hasPlan}
+          aria-current={screen === 'dashboard' ? 'step' : undefined}
+          className={`rounded-lg py-2 px-2 text-center truncate transition-colors min-h-[36px] ${
+            screen === 'dashboard'
+              ? 'bg-brand/10 text-brand font-bold'
+              : hasPlan
+                ? 'text-stone-600 hover:text-stone-900'
+                : 'text-stone-400 cursor-not-allowed'
+          }`}
+        >
+          3. {t.nav.blueprint}
+        </button>
+      </nav>
+
+      {/* Non-blocking offline banner when device loses network */}
+      {!isOnline && (
+        <div
+          role="status"
+          className="border-t border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-turmeric-dark"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
+            {t.app.offlineMode}
+          </span>
+        </div>
+      )}
+    </header>
+  );
+};

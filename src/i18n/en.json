@@ -1,0 +1,189 @@
+{
+  "app": {
+    "title": "Uyir Veli",
+    "subtitle": "உயிர் வேலிகள்",
+    "tagline": "Ainthinai Bio-Fencing Knowledge Base & Recommendation Engine for Tamil Nadu Agroecology",
+    "offlineReady": "Offline Ready",
+    "cachingOffline": "Preparing offline cache...",
+    "offlineMode": "Offline Mode — Using cached botanical data",
+    "installApp": "Install App",
+    "installIOS": "Install on iOS",
+    "iosGuideTitle": "Install on iPhone / iPad",
+    "iosGuideStep1": "1. Tap the Share button in the Safari toolbar.",
+    "iosGuideStep2": "2. Scroll down and tap 'Add to Home Screen'.",
+    "close": "Close"
+  },
+  "nav": {
+    "home": "Thinai",
+    "wizard": "Land Details",
+    "blueprint": "Blueprint"
+  },
+  "home": {
+    "kicker": "Ainthinai Agroecology & Living Boundaries",
+    "heroTitle": "Design a Resilient 3-Tier Living Bio-Fence for Your Land",
+    "heroDesc": "Replace costly barbed wire with scientifically vetted native barriers rooted in Tamil Sangam Ainthinai ecology—matched to your exact soil, water regime, and wildlife threats.",
+    "selectPrompt": "Select Your Land's Thinai Landscape",
+    "selectSubprompt": "Choosing a Thinai pre-fills typical soil and water cues that you can customize in the next step.",
+    "unknownTitle": "I Don't Know My Thinai",
+    "unknownDesc": "Identify your landscape automatically using your soil type and water availability.",
+    "unknownCta": "Identify via Soil & Water",
+    "feature1Title": "3-Tier Bio-Fence Design",
+    "feature1Desc": "Outer thorny defense, core windbreak & timber trees, and inner pest-repellent/fodder strip",
+    "feature2Title": "Exact Material Calculator",
+    "feature2Desc": "Computes cuttings, offsets, and saplings needed for your exact farm perimeter",
+    "feature3Title": "Printable A4 Guide & Offline",
+    "feature3Desc": "Works 100% offline in rural areas with one-click ink-saving Tamil & English A4 print"
+  },
+  "wizard": {
+    "backToHome": "Home",
+    "step1Label": "Step 1: Soil & Water",
+    "step2Label": "Step 2: Threats & Perimeter",
+    "selectedThinai": "Selected Thinai",
+    "autoDetectThinai": "Thinai will be inferred automatically from Soil & Water",
+    "detectedThinaiLabel": "Auto-detected landscape",
+    "changeThinai": "Change Thinai",
+    "soilHeading": "1. Primary Soil Type",
+    "soilHint": "Select the dominant soil profile along your field boundary",
+    "waterHeading": "2. Water Availability & Drainage",
+    "waterHint": "Waterlogged fields automatically exclude root-rot-prone succulents and dryland species",
+    "nextStep": "Next Step: Threats & Perimeter",
+    "prevStep": "Previous: Soil & Water",
+    "threatsHeading": "3. Primary Protection Goals (Select at least 1)",
+    "threatsHint": "Choose the wildlife, livestock, or weather threats facing your farm",
+    "benefitsHeading": "4. Secondary Benefits (Optional)",
+    "benefitsHint": "Choose extra ecological or economic yields you want from your fence",
+    "perimeterHeading": "5. Total Boundary Perimeter",
+    "perimeterHint": "Enter total fence length around your plot to calculate saplings and cuttings",
+    "feet": "Feet (அடி)",
+    "meters": "Meters (மீட்டர்)",
+    "preset1Acre": "1 Acre (≈ 835 ft)",
+    "preset2Acre": "2 Acres (≈ 1,180 ft)",
+    "preset5Acre": "5 Acres (≈ 1,867 ft)",
+    "generateCta": "Generate Bio-Fence Plan",
+    "errorNoThreat": "Please select at least one primary protection threat.",
+    "errorPerimeter": "Perimeter must be a valid number greater than 0."
+  },
+  "soils": {
+    "Red_Soil": {
+      "label": "Red Loamy Soil",
+      "desc": "Well-drained red earth and loamy uplands"
+    },
+    "Black_Soil": {
+      "label": "Black Cotton Soil",
+      "desc": "Moisture-retaining dryland black soil and rainfed plains"
+    },
+    "Alluvial_Clay": {
+      "label": "Alluvial / Clay Soil",
+      "desc": "Fertile riverine delta and irrigated paddy soils"
+    },
+    "Sandy_Saline": {
+      "label": "Sandy / Saline Soil",
+      "desc": "Coastal dunes, estuaries, and salt-affected tracts"
+    },
+    "Gravelly": {
+      "label": "Gravelly Soil",
+      "desc": "Foothills, rocky slopes, and fast-draining hill terrain"
+    }
+  },
+  "water": {
+    "Zero_Rainfed": {
+      "label": "Zero / Rainfed Only",
+      "desc": "No irrigation available — strictly monsoon fed"
+    },
+    "Low": {
+      "label": "Low Water",
+      "desc": "Weekly hand-watering possible during first 3 months"
+    },
+    "Moderate": {
+      "label": "Moderate Irrigation",
+      "desc": "Well, borewell, or drip irrigation available"
+    },
+    "High_Waterlogged": {
+      "label": "High / Waterlogged",
+      "desc": "Abundant water or seasonal standing water on bunds"
+    }
+  },
+  "threats": {
+    "Elephants": "Elephants",
+    "Wild_Boar": "Wild Boar",
+    "Cattle_Goats": "Cattle & Goats",
+    "Small_Animals_Birds": "Peacock / Rodents",
+    "Wind_Erosion": "Cyclone / Soil Erosion",
+    "Fire": "Wildfire",
+    "Insect_Pests": "Crop Insect Pests",
+    "Trespassers": "Trespassers"
+  },
+  "benefits": {
+    "Fodder": "Livestock Fodder",
+    "Timber_Income": "Timber Income",
+    "Fruit_Edible": "Edible Fruits",
+    "Green_Manure": "Green Manure",
+    "Medicinal": "Medicinal",
+    "Bee_Forage": "Bee Forage",
+    "Fuelwood": "Fuelwood",
+    "Zero_Maintenance": "Low Maintenance"
+  },
+  "dashboard": {
+    "inferredNote": "Auto-detected from Soil & Water",
+    "editInputs": "Edit Inputs",
+    "startOver": "New Plan",
+    "printPdf": "Download / Print Report",
+    "viewJson": "Raw JSON",
+    "copyJson": "Copy JSON",
+    "downloadJson": "Download .json",
+    "copied": "Copied",
+    "sharePlan": "Copy Link",
+    "linkCopied": "Link Copied",
+    "scrollDiagramHint": "Swipe diagram to see all 3 tiers →",
+    "emptyPlanTitle": "No Species Matched Directly",
+    "emptyPlanDesc": "Your current soil and moisture constraints require physical bund preparation first. Edit your drainage or soil profile to explore alternative species.",
+    "perimeterLabel": "Total Perimeter",
+    "feetUnit": "ft",
+    "metersUnit": "m",
+    "alertsTitle": "Critical Safety & Ecological Alerts",
+    "diagramTitle": "3-Tier Bio-Fence Cross-Section Blueprint",
+    "diagramSubtitle": "Spatial arrangement from outer boundary inward to your crop field (click a tier to inspect species)",
+    "outsideLabel": "Outer Boundary / Wild Edge",
+    "cropFieldLabel": "Main Crop Field",
+    "bufferLabel": "6–8 ft Buffer / Root Trench",
+    "layersTitle": "Recommended Species & Agronomic Care Guide",
+    "layerEmptyTitle": "Physical Bund Preparation Required for This Layer",
+    "bomTitle": "Bill of Materials (BOM) Summary",
+    "bomSubtitle": "Calculated cuttings, offsets, and saplings required for your boundary length",
+    "colPlant": "Species",
+    "colLayer": "Layer",
+    "colSpacing": "Spacing",
+    "colRows": "Rows",
+    "colQty": "Required Quantity",
+    "colSeason": "Best Season",
+    "colCheck": "Sourced",
+    "totalUnitsNote": "Recommended species",
+    "calendarTitle": "Seasonal Planting & Pruning Calendar",
+    "mitigationsTitle": "Year-1 Protection & Shade Management",
+    "yearOneTitle": "Year-1 Temporary Dead-Fence Protection",
+    "shadeTitle": "Canopy Shade & Gap Management",
+    "matchScore": "Match",
+    "matchedGoals": "Protects against",
+    "matchedBenefits": "Yields",
+    "propagation": "Propagation Method",
+    "spacingRows": "Spacing & Rows",
+    "maturity": "Maturity Time",
+    "months": "months",
+    "pruning": "Pruning Schedule",
+    "bestSeasons": "Best Planting Seasons",
+    "careWarning": "Agronomic Caution",
+    "references": "Botanical & Academic References",
+    "showCare": "View Care Details",
+    "hideCare": "Hide Details",
+    "rowsLabel": "rows",
+    "ftSpacing": "ft spacing",
+    "severityCritical": "Critical",
+    "severityWarning": "Warning",
+    "severityInfo": "Advisory",
+    "printDocTitle": "Uyir Veli Field Action Blueprint (A4 Print Report)",
+    "printDate": "Generated Date",
+    "printFarmerInputs": "Land & Protection Profile",
+    "printChecklistNote": "Check off each planting material as you source cuttings or saplings from local nurseries.",
+    "printFooter": "Uyir Veli (உயிர் வேலிகள்) — Open-Source Ainthinai Agroecology Knowledge Base · uyir-veli.org"
+  }
+}

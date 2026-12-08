@@ -1,0 +1,1025 @@
+[
+  {
+    "plant_id": "BF_001",
+    "tamil_name": "கிளுவை",
+    "english_name": "Indian Balsam / Kiluvai",
+    "botanical_name": "Commiphora berryi",
+    "family": "Burseraceae",
+    "thinai_suitability": ["Mullai", "Paalai", "Kurinji"],
+    "soil_types": ["Red_Soil", "Gravelly", "Black_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers"],
+    "secondary_benefits": ["Medicinal", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "1.5 - 2 அடி நீளமுள்ள முதிர்ந்த குச்சிகள் (Stem Cuttings)",
+      "propagation_en": "Mature stem cuttings (1.5 - 2 ft length)",
+      "spacing_ft": 0.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 8,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை கோடைக்கு முன் பக்கவாட்டுக் கிளைகளைக் கவாத்து செய்ய வேண்டும்",
+      "pruning_frequency_en": "Prune lateral branches once a year before summer",
+      "warning_ta": "நீர் தேங்கும் களிமண் நிலத்தில் நடக் கூடாது; வேர் அழுகும்.",
+      "warning_en": "Do not plant in water-stagnant clay soil; prone to root rot."
+    },
+    "references": [
+      "Trimen H. (1898), A Handbook to the Flora of Ceylon",
+      "Vellankanni & Saravana Ganthi (2022), Biofences in Tenkasi District"
+    ]
+  },
+  {
+    "plant_id": "BF_002",
+    "tamil_name": "முள் மூங்கில்",
+    "english_name": "Indian Thorny Bamboo",
+    "botanical_name": "Bambusa bambos",
+    "family": "Poaceae",
+    "thinai_suitability": ["Kurinji", "Marutham", "Mullai"],
+    "soil_types": ["Gravelly", "Red_Soil", "Alluvial_Clay"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Elephants", "Wild_Boar", "Wind_Erosion", "Trespassers"],
+    "secondary_benefits": ["Timber_Income", "Fuelwood"],
+    "planting_method": {
+      "propagation_ta": "கிழங்குக் கன்றுகள் அல்லது திசு வளர்ப்புக் கன்றுகள் (Rhizome / Saplings)",
+      "propagation_en": "Rhizome offsets or nursery saplings",
+      "spacing_ft": 10,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 30,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை காய்ந்த மற்றும் அதிகப்படியான கழிகளை அகற்ற வேண்டும்",
+      "pruning_frequency_en": "Thin dry and overcrowded culms annually",
+      "warning_ta": "உயரமாக வளர்ந்து நிழல் தரும்; பயிர்களுக்கும் வேலிக்கும் இடையே 6-8 அடி இடைவெளி விட வேண்டும்.",
+      "warning_en": "Casts heavy shade; maintain 6-8 ft buffer distance from main crops."
+    },
+    "references": [
+      "Sangam Literature (Natrinai & Purananuru) — Veral Veli tradition",
+      "TNAU Agritech Portal — Forestry & Bamboo Agroforestry Guidelines"
+    ]
+  },
+  {
+    "plant_id": "BF_003",
+    "tamil_name": "யானைக் கற்றாழை",
+    "english_name": "Century Plant / Sisal Agave",
+    "botanical_name": "Agave americana",
+    "family": "Asparagaceae",
+    "thinai_suitability": ["Kurinji", "Paalai", "Mullai"],
+    "soil_types": ["Gravelly", "Red_Soil", "Black_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Elephants", "Wild_Boar", "Cattle_Goats", "Fire", "Trespassers"],
+    "secondary_benefits": ["Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "பக்கக் கன்றுகள் / கிழங்கு முளைகள் (Suckers / Bulbils)",
+      "propagation_en": "Root suckers or bulbils planted in staggered zigzag rows",
+      "spacing_ft": 2,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 18,
+      "pruning_frequency_ta": "பாதைக்கு இடையூறான வெளிப்புற இலை முனைகளை மட்டும் வெட்டவும்",
+      "pruning_frequency_en": "Trim protruding spine tips along farm pathways as needed",
+      "warning_ta": "இலைகளின் ரம்ப முட்கள் மற்றும் சாறு தோலில் எரிச்சலை ஏற்படுத்தும்; கையுறை அணிந்து கையாளவும்.",
+      "warning_en": "Sharp marginal spines and sap cause skin irritation; handle with thick gloves."
+    },
+    "references": [
+      "ICAR-IISWC — Vegetative Barriers for Slope Stabilization & Wildlife Deterrence",
+      "Tamil Nadu Forest Department — Human-Elephant Conflict Mitigation Field Manual"
+    ]
+  },
+  {
+    "plant_id": "BF_004",
+    "tamil_name": "எலுமிச்சைப் புல்",
+    "english_name": "Lemongrass",
+    "botanical_name": "Cymbopogon citratus",
+    "family": "Poaceae",
+    "thinai_suitability": ["Kurinji", "Mullai", "Marutham"],
+    "soil_types": ["Gravelly", "Red_Soil", "Alluvial_Clay"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Elephants", "Wild_Boar", "Insect_Pests", "Wind_Erosion"],
+    "secondary_benefits": ["Medicinal", "Timber_Income"],
+    "planting_method": {
+      "propagation_ta": "வேர் முடிச்சுகள் / புல் கன்றுகள் (Rooted Slips)",
+      "propagation_en": "Rooted slips planted on contour ridges",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 4,
+      "pruning_frequency_ta": "ஒவ்வொரு 3 மாதங்களுக்கும் தரையிலிருந்து 6 அங்குலம் விட்டு அறுவடை செய்யவும்",
+      "pruning_frequency_en": "Harvest every 3 months leaving 6 inches above ground",
+      "warning_ta": "நீர் தேங்கும் இடங்களில் வேர் அழுகும்; சரிவுகளில் வடிகால் வசதியுடன் நடவும்.",
+      "warning_en": "Avoid waterlogged depressions; plant on well-drained bunds or slopes."
+    },
+    "references": [
+      "TNAU Agritech Portal — Aromatic Crops & Elephant-Repellent Border Strips",
+      "WWF-India — Non-Palatable Aromatic Buffer Crops for Elephant Corridors"
+    ]
+  },
+  {
+    "plant_id": "BF_005",
+    "tamil_name": "சிலிண்ட்ரோபுண்டியா கள்ளி",
+    "english_name": "Diamond Cholla Cactus",
+    "botanical_name": "Cylindropuntia ramosissima",
+    "family": "Cactaceae",
+    "thinai_suitability": ["Kurinji", "Paalai"],
+    "soil_types": ["Gravelly", "Red_Soil", "Black_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Elephants", "Wild_Boar", "Cattle_Goats", "Trespassers"],
+    "secondary_benefits": ["Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "நிழலில் 3 நாள் உலர்த்திய தண்டுத் துண்டுகள் (Calloused Stem Cuttings)",
+      "propagation_en": "Stem segments air-dried for 3 days before planting",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Thai (Jan-Feb)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 14,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை பாதையில் படரும் கிளைகளை நீண்ட கத்தி கொண்டு அகற்றவும்",
+      "pruning_frequency_en": "Trim overhanging stems once yearly using long-handled pruners",
+      "warning_ta": "2 அங்குலக் கூர்மையான முட்கள் கொண்டது; பொதுப் பாதைகளிலிருந்து 3 அடி உள்ளே தள்ளி நடவும்.",
+      "warning_en": "Possesses dense 2-inch barbed spines; set back 3 ft from public footpaths."
+    },
+    "references": [
+      "Regional Western Ghats Foothill Bio-Fence Trials (Coimbatore & Erode)",
+      "TNAU — Dryland Live Fencing Species Compendium"
+    ]
+  },
+  {
+    "plant_id": "BF_006",
+    "tamil_name": "கழற்சிக்காய்",
+    "english_name": "Fever Nut / Grey Nicker",
+    "botanical_name": "Caesalpinia bonducella",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Mullai", "Paalai", "Neithal"],
+    "soil_types": ["Red_Soil", "Black_Soil", "Sandy_Saline", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Small_Animals_Birds", "Wild_Boar", "Trespassers"],
+    "secondary_benefits": ["Medicinal", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "24 மணி நேரம் ஊறவைத்த விதைகள் (Scarified Seeds)",
+      "propagation_en": "Mechanically nicked seeds soaked 24 hours before direct sowing",
+      "spacing_ft": 3,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 12,
+      "pruning_frequency_ta": "ஆண்டுக்கு இருமுறை கொக்கி முள் படர்வதைக் கட்டுப்படுத்த கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune twice a year to keep hooked thorny branches compact",
+      "warning_ta": "வளைந்த கொக்கி முட்கள் ஆடை மற்றும் தோலில் சிக்கிக்கொள்ளும்; அடர்ந்த புதராக மண்ட விடாமல் கவாத்து செய்யவும்.",
+      "warning_en": "Recurved prickles snag clothing and skin; prune regularly to prevent rodent nesting."
+    },
+    "references": [
+      "Gamble J.S., Flora of the Presidency of Madras",
+      "Siddha Pharmacopoeia & Traditional Mullai Hedge Practices"
+    ]
+  },
+  {
+    "plant_id": "BF_007",
+    "tamil_name": "மருதாணி",
+    "english_name": "Henna / Marudhani",
+    "botanical_name": "Lawsonia inermis",
+    "family": "Lythraceae",
+    "thinai_suitability": ["Mullai", "Paalai"],
+    "soil_types": ["Red_Soil", "Black_Soil", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers", "Small_Animals_Birds"],
+    "secondary_benefits": ["Medicinal", "Timber_Income", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "1 அடி நீளத் தண்டுக் குச்சிகள் அல்லது நாற்றுகள் (Stem Cuttings / Seedlings)",
+      "propagation_en": "1-ft woody stem cuttings or nursery seedlings",
+      "spacing_ft": 1,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 10,
+      "pruning_frequency_ta": "ஆண்டுக்கு இருமுறை இலை அறுவடைக்காகக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune twice yearly to harvest leaves and thicken branching",
+      "warning_ta": "நீர் தேங்கும் களிமண் நிலத்தில் வேர் அழுகல் ஏற்படும்; வடிகால் உள்ள நிலத்தில் மட்டும் நடவும்.",
+      "warning_en": "Intolerant of waterlogging; root rot occurs in flooded clay soils."
+    },
+    "references": [
+      "TNAU Agritech Portal — Medicinal & Live Hedge Crops of Tamil Nadu",
+      "ICAR-CAZRI — Henna Cultivation as Arid Live Fence"
+    ]
+  },
+  {
+    "plant_id": "BF_008",
+    "tamil_name": "கொடுக்காப்புளி",
+    "english_name": "Manila Tamarind / Kodukkapuli",
+    "botanical_name": "Pithecellobium dulce",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Mullai", "Paalai", "Kurinji", "Neithal"],
+    "soil_types": ["Red_Soil", "Black_Soil", "Gravelly", "Sandy_Saline"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion", "Cattle_Goats", "Trespassers"],
+    "secondary_benefits": ["Fruit_Edible", "Fodder", "Fuelwood", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "விதைக் கன்றுகள் (Nursery Saplings / Direct Sowing)",
+      "propagation_en": "Polybag saplings or direct seed sowing along boundary trench",
+      "spacing_ft": 6,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 24,
+      "pruning_frequency_ta": "பழ அறுவடைக்குப் பின் மே-ஜூன் மாதங்களில் கிளைகளைக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Coppice or trim lateral branches in May-June after fruiting",
+      "warning_ta": "முட்கள் கொண்ட மரம்; ஆரம்ப வளர்ச்சியில் ஆடுகள் கடிக்காமல் முதல் ஓராண்டு பாதுகாக்கவும்.",
+      "warning_en": "Spiny branches require care during pruning; protect young saplings from goats in Year 1."
+    },
+    "references": [
+      "TNAU — Multipurpose Tree Species for Dryland Agroforestry",
+      "ICRAF Agroforestree Database — Pithecellobium dulce"
+    ]
+  },
+  {
+    "plant_id": "BF_009",
+    "tamil_name": "மலைவேம்பு",
+    "english_name": "Malabar Neem / Malai Vembu",
+    "botanical_name": "Melia dubia",
+    "family": "Meliaceae",
+    "thinai_suitability": ["Mullai", "Kurinji", "Marutham"],
+    "soil_types": ["Red_Soil", "Gravelly", "Alluvial_Clay"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion"],
+    "secondary_benefits": ["Timber_Income", "Fuelwood"],
+    "planting_method": {
+      "propagation_ta": "தரமான நாற்றங்கால் கன்றுகள் (Nursery Saplings)",
+      "propagation_en": "Certified nursery saplings in 1.5 x 1.5 ft pits",
+      "spacing_ft": 6,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 36,
+      "pruning_frequency_ta": "முதல் 3 ஆண்டுகளுக்கு நேரான தண்டுக்காக பக்கக் கிளைகளை நீக்கவும்",
+      "pruning_frequency_en": "Prune side shoots during the first 3 years for straight timber bole",
+      "warning_ta": "தண்ணீர் தேங்கும் நிலத்தில் வளராது; கால்நடைகள் இளம் இலைகளைக் கடிக்காமல் வெளிப்புற வேலிக்கு உள்ளே நடவும்.",
+      "warning_en": "Sensitive to prolonged waterlogging; plant inside a thorny outer layer to deter browsing."
+    },
+    "references": [
+      "Forest College and Research Institute (FCRI), Mettupalayam — Melia dubia Package",
+      "TNAU Agritech Portal — Industrial Agroforestry Trees"
+    ]
+  },
+  {
+    "plant_id": "BF_010",
+    "tamil_name": "அகத்தி",
+    "english_name": "Hummingbird Tree / Agathi",
+    "botanical_name": "Sesbania grandiflora",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Mullai", "Marutham"],
+    "soil_types": ["Red_Soil", "Alluvial_Clay", "Black_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Wind_Erosion"],
+    "secondary_benefits": ["Fodder", "Green_Manure", "Fruit_Edible", "Medicinal"],
+    "planting_method": {
+      "propagation_ta": "நேரடி விதைப்பு (Direct Seed Sowing)",
+      "propagation_en": "Direct seed sowing along moist inner bunds",
+      "spacing_ft": 3,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Thai (Jan-Feb)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 6,
+      "pruning_frequency_ta": "மாதம் ஒருமுறை தீவனத்திற்காக மேல் கிளைகளைக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Lopp upper foliage monthly for high-protein livestock fodder",
+      "warning_ta": "ஆடு மாடுகள் விரும்பி உண்ணும்; எப்போதும் வெளிப்புற முள் வேலிக்கு உள்ளே மட்டுமே நடவும்.",
+      "warning_en": "Highly palatable to livestock; strictly plant inside a protective outer thorny barrier."
+    },
+    "references": [
+      "TNAU Agritech Portal — Fodder Trees for Integrated Farming Systems",
+      "TANUVAS — Protein-Rich Tree Fodder Recommendations"
+    ]
+  },
+  {
+    "plant_id": "BF_011",
+    "tamil_name": "மல்பெரி",
+    "english_name": "Mulberry",
+    "botanical_name": "Morus alba",
+    "family": "Moraceae",
+    "thinai_suitability": ["Mullai", "Kurinji", "Marutham"],
+    "soil_types": ["Red_Soil", "Alluvial_Clay", "Gravelly"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Wind_Erosion", "Small_Animals_Birds"],
+    "secondary_benefits": ["Fodder", "Fruit_Edible"],
+    "planting_method": {
+      "propagation_ta": "6-8 அங்குலத் தண்டுக் குச்சிகள் (Stem Cuttings)",
+      "propagation_en": "Hardwood stem cuttings (6-8 inches with 3-4 buds)",
+      "spacing_ft": 3,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 8,
+      "pruning_frequency_ta": "ஒவ்வொரு 60-70 நாட்களுக்கும் தீவனத்திற்காகக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune every 60-70 days for continuous fodder leaf yield",
+      "warning_ta": "ஆடு மாடுகள் எளிதில் மேய்ந்துவிடும்; வெளிப்புற தடுப்பு வேலிக்கு உட்புறத்தில் மட்டுமே நடவும்.",
+      "warning_en": "Readily browsed by goats and cattle; must sit behind an outer defensive fence."
+    },
+    "references": [
+      "Central Sericultural Research & Training Institute (CSRTI), Mysuru",
+      "TANUVAS — High-Digestibility Fodder Hedges"
+    ]
+  },
+  {
+    "plant_id": "BF_012",
+    "tamil_name": "நொச்சி",
+    "english_name": "Five-Leaved Chaste Tree / Nochi",
+    "botanical_name": "Vitex negundo",
+    "family": "Lamiaceae",
+    "thinai_suitability": ["Marutham", "Mullai", "Neithal", "Kurinji"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil", "Black_Soil", "Gravelly"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Insect_Pests", "Cattle_Goats", "Wind_Erosion"],
+    "secondary_benefits": ["Medicinal", "Green_Manure", "Bee_Forage", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "1.5 அடி முதிர்ந்த தண்டுக் குச்சிகள் (Mature Stem Cuttings)",
+      "propagation_en": "Mature woody stem cuttings (1.5 ft) planted directly on bunds",
+      "spacing_ft": 2,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 6,
+      "pruning_frequency_ta": "ஆண்டுக்கு இருமுறை 5 அடி உயரத்தில் கவாத்து செய்து தழைகளை உரமாக்கவும்",
+      "pruning_frequency_en": "Prune twice a year to 5 ft height and mulch leaves into paddy bunds",
+      "warning_ta": "நெல் வயல் வரப்புகளில் எலிப் பொந்துகள் உருவாகாமல் தழைகளை அடியில் சுத்தமாகப் பராமரிக்கவும்.",
+      "warning_en": "Keep hedge base clear of dense debris to prevent rodent burrows in paddy bunds."
+    },
+    "references": [
+      "TNAU Agritech Portal — Botanical Pest Repellents & Paddy Bund Live Fences",
+      "Traditional Marutham Itteri Agroecology Documentation"
+    ]
+  },
+  {
+    "plant_id": "BF_013",
+    "tamil_name": "ஆடாதோடை",
+    "english_name": "Malabar Nut / Adhatoda",
+    "botanical_name": "Justicia adhatoda",
+    "family": "Acanthaceae",
+    "thinai_suitability": ["Marutham", "Mullai", "Neithal", "Kurinji"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil", "Black_Soil", "Sandy_Saline", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Insect_Pests", "Trespassers"],
+    "secondary_benefits": ["Medicinal", "Green_Manure", "Bee_Forage", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "1 அடி நீளமுள்ள மென் தண்டுக் குச்சிகள் (Semi-hardwood Cuttings)",
+      "propagation_en": "1-ft semi-hardwood stem cuttings stuck directly into moist soil",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 8,
+      "pruning_frequency_ta": "பருவமழைக்குப் பின் 4-5 அடி உயரத்தில் சமமாகக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Trim evenly to 4-5 ft after monsoon; use loppings as green leaf manure",
+      "warning_ta": "முட்கள் இல்லாததால் பெரிய விலங்குகளை (யானை/பன்றி) மட்டும் தனித்துத் தடுக்காது; கால்நடைகள் உண்ணாத சிறந்த தடுப்பு.",
+      "warning_en": "Unpalatable to goats and cattle, though thornless; pair with thorny barrier for megafauna."
+    },
+    "references": [
+      "Tamil Proverb: ஆடாதோடை ஆடு தொடா இலை — Traditional Bio-Fence Wisdom",
+      "TNAU — Green Leaf Manure & Medicinal Hedge Species"
+    ]
+  },
+  {
+    "plant_id": "BF_014",
+    "tamil_name": "சீமை அகத்தி / கிளைரிசிடியா",
+    "english_name": "Gliricidia / Mexican Lilac",
+    "botanical_name": "Gliricidia sepium",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Marutham", "Mullai", "Kurinji"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil", "Gravelly", "Black_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Wind_Erosion", "Small_Animals_Birds"],
+    "secondary_benefits": ["Green_Manure", "Fodder", "Fuelwood", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "3-4 அடி நீளமுள்ள தடித்த குச்சிகள் (Large Stake Cuttings)",
+      "propagation_en": "3-4 ft thick stake cuttings planted 1 ft deep along bunds",
+      "spacing_ft": 3,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 10,
+      "pruning_frequency_ta": "நெல் நடவுக்கு முன் ஆண்டுக்கு 2-3 முறை கவாத்து செய்து பசுந்தாள் உரமாக இடவும்",
+      "pruning_frequency_en": "Lopp 2-3 times yearly before crop sowing for nitrogen-rich green manure",
+      "warning_ta": "தொடர்ந்து நீர் தேங்கும் இடங்களில் உயர்த்தப்பட்ட 1 அடி வரப்பில் நடவும்; எலிகளைக் கட்டுப்படுத்த பட்டை/விதை நச்சுத்தன்மை கொண்டது.",
+      "warning_en": "Plant on 1-ft raised bunds in wet fields; bark and seeds are toxic to rodents."
+    },
+    "references": [
+      "ICRISAT — Gliricidia Bund Plantation for Soil Nitrogen & Organic Matter",
+      "TNAU Agritech Portal — Green Leaf Manure Bund Crops"
+    ]
+  },
+  {
+    "plant_id": "BF_015",
+    "tamil_name": "பூவரசு",
+    "english_name": "Portia Tree / Poovarasu",
+    "botanical_name": "Thespesia populnea",
+    "family": "Malvaceae",
+    "thinai_suitability": ["Marutham", "Neithal", "Mullai"],
+    "soil_types": ["Alluvial_Clay", "Sandy_Saline", "Red_Soil", "Black_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "High",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion", "Cattle_Goats"],
+    "secondary_benefits": ["Timber_Income", "Green_Manure", "Medicinal", "Fuelwood"],
+    "planting_method": {
+      "propagation_ta": "4-5 அடி நீளமுள்ள முதிர்ந்த கம்புகள் / கன்றுகள் (Branch Stakes / Saplings)",
+      "propagation_en": "4-5 ft mature branch stakes or nursery saplings",
+      "spacing_ft": 8,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 24,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை கிளைகளைக் கவாத்து செய்து வயலுக்குத் தழை உரமாகப் பயன்படுத்தவும்",
+      "pruning_frequency_en": "Pollard branches annually for green leaf manure and shade control",
+      "warning_ta": "பெரிய மர வேர்கள் வயலுக்குள் இறங்காமல் இருக்க வரப்பிற்கும் பயிருக்கும் இடையே 1.5 அடி வடிகால் வாய்க்கால் வெட்டவும்.",
+      "warning_en": "Dig a 1.5-ft root-pruning trench between bund and crop to prevent root competition."
+    },
+    "references": [
+      "TNAU — Delta & Coastal Bund-Strengthening Multipurpose Trees",
+      "ICRAF Agroforestree Database — Thespesia populnea"
+    ]
+  },
+  {
+    "plant_id": "BF_016",
+    "tamil_name": "வாதநாராயணன்",
+    "english_name": "White Gulmohar / Vadanarayanan",
+    "botanical_name": "Delonix elata",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Marutham", "Mullai", "Paalai"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil", "Black_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion"],
+    "secondary_benefits": ["Green_Manure", "Medicinal", "Fodder", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "3-4 அடி முதிர்ந்த கிளைக் குச்சிகள் (Stem Cuttings)",
+      "propagation_en": "3-4 ft thick branch cuttings planted directly on field bunds",
+      "spacing_ft": 8,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 18,
+      "pruning_frequency_ta": "ஆண்டுக்கு இருமுறை கிளைகளைக் கவாத்து செய்து பசுந்தாள் உரமாக இடவும்",
+      "pruning_frequency_en": "Pollard twice yearly to keep canopy compact and supply leaf manure",
+      "warning_ta": "வேகமாகப் பரவும் கிளைகளைக் கோடைக்கு முன் கவாத்து செய்யாவிட்டால் நெற்பயிருக்கு நிழல் விழும்.",
+      "warning_en": "Regular pollarding is needed to avoid shading adjacent sun-loving paddy crops."
+    },
+    "references": [
+      "TNAU Agritech Portal — Traditional Tamil Nadu Green Leaf Manure Trees",
+      "Cauvery Delta Traditional Bund Management Records"
+    ]
+  },
+  {
+    "plant_id": "BF_017",
+    "tamil_name": "செம்பருத்தி",
+    "english_name": "Shoe-Flower / Hibiscus",
+    "botanical_name": "Hibiscus rosa-sinensis",
+    "family": "Malvaceae",
+    "thinai_suitability": ["Marutham", "Mullai"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Insect_Pests"],
+    "secondary_benefits": ["Bee_Forage", "Medicinal"],
+    "planting_method": {
+      "propagation_ta": "8-10 அங்குலத் தண்டுக் குச்சிகள் (Stem Cuttings)",
+      "propagation_en": "8-10 inch semi-hardwood stem cuttings",
+      "spacing_ft": 2.5,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 6,
+      "pruning_frequency_ta": "ஆண்டுக்கு இருமுறை 4 அடி உயரத்தில் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Trim twice a year to 4 ft for dense flowering and pollinator habitat",
+      "warning_ta": "மாவுப்பூச்சித் தாக்குதல் தென்பட்டால் வேப்பெண்ணெய் கரைசல் தெளிக்கவும்; நீர் தேங்க விடக் கூடாது.",
+      "warning_en": "Monitor for mealybugs and spray neem oil if needed; avoid standing water."
+    },
+    "references": [
+      "TNAU — Ecological Engineering for Pest Management (Pollinator Strips)",
+      "ICAR-NBAIR — Habitat Manipulation for Beneficial Insects"
+    ]
+  },
+  {
+    "plant_id": "BF_018",
+    "tamil_name": "துளசி",
+    "english_name": "Holy Basil / Tulsi",
+    "botanical_name": "Ocimum tenuiflorum",
+    "family": "Lamiaceae",
+    "thinai_suitability": ["Marutham", "Mullai", "Kurinji"],
+    "soil_types": ["Alluvial_Clay", "Red_Soil", "Black_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Insect_Pests"],
+    "secondary_benefits": ["Bee_Forage", "Medicinal"],
+    "planting_method": {
+      "propagation_ta": "விதைகள் அல்லது நாற்றுகள் (Seeds / Seedlings)",
+      "propagation_en": "Direct broadcast seeds or 30-day nursery seedlings along inner bund",
+      "spacing_ft": 1,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)", "Thai (Jan-Feb)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 3,
+      "pruning_frequency_ta": "பூத்தண்டுகளை அவ்வப்போது கிள்ளிவிட்டால் அடர்த்தியாக வளரும்",
+      "pruning_frequency_en": "Pinch flower spikes periodically for bushy growth; keep some blooms for bees",
+      "warning_ta": "நீர் தேங்கும் பள்ளங்களில் வளராது; காய்ந்த செடிகளை ஆண்டுதோறும் புது விதைகள் மூலம் மாற்றவும்.",
+      "warning_en": "Avoid waterlogged hollows; re-seed annually for vigorous pollinator attraction."
+    },
+    "references": [
+      "TNAU — Ecological Engineering Border Plants for Paddy & Vegetable Ecosystems",
+      "National Bee Board — Pollinator Flora of South India"
+    ]
+  },
+  {
+    "plant_id": "BF_019",
+    "tamil_name": "சவுக்கு",
+    "english_name": "Coastal Casuarina / Savukku",
+    "botanical_name": "Casuarina equisetifolia",
+    "family": "Casuarinaceae",
+    "thinai_suitability": ["Neithal", "Mullai"],
+    "soil_types": ["Sandy_Saline", "Red_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "High",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion", "Fire"],
+    "secondary_benefits": ["Timber_Income", "Fuelwood"],
+    "planting_method": {
+      "propagation_ta": "நாற்றங்கால் கன்றுகள் (Nursery Seedlings)",
+      "propagation_en": "Polybag seedlings planted in 2 staggered rows with coir pith & FYM",
+      "spacing_ft": 4,
+      "rows_recommended": 2,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Karthigai (Nov-Dec)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 36,
+      "pruning_frequency_ta": "2 ஆண்டுகளுக்குப் பின் கீழ் பக்கக் கிளைகளைக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune lower branches after Year 2 to maintain permeable windbreak airflow",
+      "warning_ta": "சவுக்கு இலைகள் மண்ணில் மக்காமல் தங்கி அமிலத்தன்மை ஏற்படுத்தும் (Allelopathy); உதிரும் இலைகளை அவ்வப்போது அகற்றி உரமாக்கவும்.",
+      "warning_en": "Fallen needles create allelopathic mulch; rake leaf litter periodically away from crops."
+    },
+    "references": [
+      "Institute of Forest Genetics and Tree Breeding (IFGTB), Coimbatore — Coastal Shelterbelts",
+      "TNAU — Cyclone-Resistant Bio-Shields for Coastal Tamil Nadu"
+    ]
+  },
+  {
+    "plant_id": "BF_020",
+    "tamil_name": "பனை மரம்",
+    "english_name": "Palmyra Palm / Panai",
+    "botanical_name": "Borassus flabellifer",
+    "family": "Arecaceae",
+    "thinai_suitability": ["Neithal", "Paalai", "Mullai", "Marutham"],
+    "soil_types": ["Sandy_Saline", "Red_Soil", "Black_Soil", "Alluvial_Clay", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "High",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion", "Fire"],
+    "secondary_benefits": ["Fruit_Edible", "Timber_Income", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "முதிர்ந்த பனங்கொட்டைகள் நேரடி நடவு (Direct Seed Nut Sowing)",
+      "propagation_en": "Direct sowing of mature palmyra seed nuts at 4-6 inch depth",
+      "spacing_ft": 10,
+      "rows_recommended": 1,
+      "best_seasons": ["Purattasi (Sep-Oct)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 84,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை காய்ந்த மட்டைகளை மட்டும் அகற்றவும்",
+      "pruning_frequency_en": "Remove dried fronds annually; minimal maintenance required",
+      "warning_ta": "வளர அதிக ஆண்டுகள் ஆகும்; ஆரம்ப ஆண்டுகளில் விரைவில் வளரும் வெளிப்புற வேலியுடன் இணைத்து நடவும்.",
+      "warning_en": "Slow initial vertical growth; combine with fast-growing outer shrubs for immediate protection."
+    },
+    "references": [
+      "Tamil Nadu State Tree Conservation & Bund Stabilization Initiative",
+      "Sangam Literature (Natrinai) — Coastal Neithal Bio-Shields"
+    ]
+  },
+  {
+    "plant_id": "BF_021",
+    "tamil_name": "தாழை",
+    "english_name": "Screw Pine / Thazhai",
+    "botanical_name": "Pandanus odorifer",
+    "family": "Pandanaceae",
+    "thinai_suitability": ["Neithal"],
+    "soil_types": ["Sandy_Saline", "Alluvial_Clay"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "High",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Wind_Erosion", "Cattle_Goats", "Trespassers", "Wild_Boar"],
+    "secondary_benefits": ["Medicinal", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "பக்கக் கன்றுகள் / முட்டு வேர்களுடன் கூடிய கிளைகள் (Offsets / Cuttings)",
+      "propagation_en": "Rooted basal offsets planted along coastal dunes or saline bunds",
+      "spacing_ft": 3,
+      "rows_recommended": 2,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Karthigai (Nov-Dec)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 18,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை காய்ந்த இலைகள் மற்றும் அதிகப்படியான பக்கக் கன்றுகளை நீக்கவும்",
+      "pruning_frequency_en": "Clear dried leaves and excess suckers once a year to prevent pest shelter",
+      "warning_ta": "இலை விளிம்புகளில் கூர்மையான முட்கள் உள்ளன; கையுறை அணிந்து பராமரிக்கவும்.",
+      "warning_en": "Serrated leaf margins can cut skin; wear protective gloves during trimming."
+    },
+    "references": [
+      "MSSRF (M.S. Swaminathan Research Foundation) — Coastal Bioshield Guidelines",
+      "Sangam Literature (Natrinai) — Kaanal Coastal Flora"
+    ]
+  },
+  {
+    "plant_id": "BF_022",
+    "tamil_name": "புன்னை மரம்",
+    "english_name": "Alexandrian Laurel / Punnai",
+    "botanical_name": "Calophyllum inophyllum",
+    "family": "Calophyllaceae",
+    "thinai_suitability": ["Neithal", "Marutham"],
+    "soil_types": ["Sandy_Saline", "Alluvial_Clay", "Red_Soil"],
+    "water_requirement": "Moderate",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "High",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion"],
+    "secondary_benefits": ["Timber_Income", "Medicinal", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "நாற்றங்கால் கன்றுகள் (Nursery Saplings)",
+      "propagation_en": "Polybag saplings enriched with alluvial soil, coir pith, and compost",
+      "spacing_ft": 10,
+      "rows_recommended": 1,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Karthigai (Nov-Dec)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 36,
+      "pruning_frequency_ta": "வயல் பக்கம் தாழும் கிளைகளை மட்டும் ஆண்டுக்கு ஒருமுறை கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune low overhanging branches annually toward the crop side",
+      "warning_ta": "கடற்கரை மணலில் ஆரம்ப வளர்ச்சி மெதுவாக இருக்கும்; நடவுக் குழியில் தென்னை நார்க்கழிவு மற்றும் தொழு உரம் இடவும்.",
+      "warning_en": "Slow starter in pure coastal sand; enrich planting pits with coir pith and farmyard manure."
+    },
+    "references": [
+      "MSSRF — Coastal Shelterbelt Native Tree Matrix",
+      "TNAU — Tree-Borne Oilseeds of Tamil Nadu (Punnai Oil)"
+    ]
+  },
+  {
+    "plant_id": "BF_023",
+    "tamil_name": "சதுரக்கள்ளி",
+    "english_name": "Antique Spurge / Sathurakalli",
+    "botanical_name": "Euphorbia antiquorum",
+    "family": "Euphorbiaceae",
+    "thinai_suitability": ["Paalai", "Mullai"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Wild_Boar", "Trespassers", "Fire"],
+    "secondary_benefits": ["Medicinal", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "2-3 நாள் நிழலில் உலர்த்திய 1.5 அடி தண்டுத் துண்டுகள் (Dried Stem Cuttings)",
+      "propagation_en": "1.5-ft stem cuttings cured in shade for 2-3 days to seal latex",
+      "spacing_ft": 1,
+      "rows_recommended": 2,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Thai (Jan-Feb)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 12,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை பாதைக்கு வெளியே நீளும் கிளைகளை மட்டும் வெட்டவும்",
+      "pruning_frequency_en": "Trim protruding stems annually using long shears",
+      "warning_ta": "வெட்டும்போது வெளிவரும் வெண்மைப் பால் கண்களில் பட்டால் கடும் பாதிப்பு ஏற்படும்; கண்ணாடி & கையுறை கட்டாயம். நீர் தேங்கும் இடத்தில் அழுகிவிடும்.",
+      "warning_en": "Caustic milky latex causes severe eye irritation; wear goggles and gloves when pruning. Rots in standing water."
+    },
+    "references": [
+      "Vellankanni & Saravana Ganthi (2022), Biofences in Dryland Tamil Nadu",
+      "TNAU — Zero-Irrigation Live Fencing for Rainfed Black Soil"
+    ]
+  },
+  {
+    "plant_id": "BF_024",
+    "tamil_name": "திருகுகள்ளி",
+    "english_name": "Pencil Cactus / Thirugukalli",
+    "botanical_name": "Euphorbia tirucalli",
+    "family": "Euphorbiaceae",
+    "thinai_suitability": ["Paalai", "Mullai"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly", "Sandy_Saline"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers", "Wind_Erosion"],
+    "secondary_benefits": ["Fuelwood", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "1.5 அடி தண்டுக் குச்சிகள் (Cured Stem Cuttings)",
+      "propagation_en": "1.5-ft stem cuttings cured 48 hours before planting closely",
+      "spacing_ft": 0.75,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 10,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை 6 அடி உயரத்தில் வெட்டி அடர்த்தியாக்கவும்",
+      "pruning_frequency_en": "Top once yearly at 6 ft height to encourage dense interlocking branches",
+      "warning_ta": "கள்ளிப் பால் கண்களுக்கும் தோலுக்கும் ஆபத்தானது; கவாத்து செய்யும்போது பாதுகாப்புக் கண்ணாடி மற்றும் கையுறை அணியவும்.",
+      "warning_en": "Toxic milky latex irritates skin and eyes; always wear protective eyewear and gloves."
+    },
+    "references": [
+      "ICAR — Traditional Dryland Live Hedges of Southern India",
+      "TNAU Agritech Portal — Rainfed Boundary Protection"
+    ]
+  },
+  {
+    "plant_id": "BF_025",
+    "tamil_name": "சப்பாத்திக்கள்ளி",
+    "english_name": "Prickly Pear / Chappathikalli",
+    "botanical_name": "Opuntia dillenii",
+    "family": "Cactaceae",
+    "thinai_suitability": ["Paalai", "Neithal"],
+    "soil_types": ["Black_Soil", "Gravelly", "Sandy_Saline", "Red_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Wild_Boar", "Trespassers", "Fire"],
+    "secondary_benefits": ["Fruit_Edible", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "முதிர்ந்த கள்ளி மடல்கள் (Cladode Pads)",
+      "propagation_en": "Single mature cladode pads planted 1/3 deep after 3-day curing",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aippasi (Oct-Nov)", "Thai (Jan-Feb)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 12,
+      "pruning_frequency_ta": "வயலுக்குள் பரவாமல் ஆண்டுக்கு ஒருமுறை ஓர மடல்களை நீக்கவும்",
+      "pruning_frequency_en": "Trim inward-spreading pads annually to maintain a clean boundary strip",
+      "warning_ta": "நுண்ணிய முட்கள் (Glochids) தோலில் குத்தும்; கட்டுப்பாடின்றி தரிசு நிலத்தில் பரவாமல் கவனிக்கவும்.",
+      "warning_en": "Fine barbed glochids lodge in skin; manage spread so it does not encroach into arable plots."
+    },
+    "references": [
+      "Dryland Ethnobotany of Ramanathapuram & Thoothukudi Districts",
+      "ICAR-CAZRI — Opuntia Barriers in Semi-Arid Regions"
+    ]
+  },
+  {
+    "plant_id": "BF_026",
+    "tamil_name": "சோற்றுக்கற்றாழை",
+    "english_name": "Aloe Vera / Sothukathazhai",
+    "botanical_name": "Aloe vera",
+    "family": "Asphodelaceae",
+    "thinai_suitability": ["Paalai", "Mullai", "Neithal"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Sandy_Saline", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Inner_Layer",
+    "protection_against": ["Small_Animals_Birds", "Fire", "Wind_Erosion"],
+    "secondary_benefits": ["Medicinal", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "பக்கக் கன்றுகள் (Rooted Offsets / Pups)",
+      "propagation_en": "Rooted offshoots (4-6 inches tall) planted along inner dry ridges",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 8,
+      "pruning_frequency_ta": "காய்ந்த கீழ் இலைகளையும் அதிகப்படியான பக்கக் கன்றுகளையும் அகற்றவும்",
+      "pruning_frequency_en": "Harvest mature outer leaves and thin overcrowded pups annually",
+      "warning_ta": "நீர் தேங்கும் களிமண் நிலத்தில் வேர் அழுகிவிடும்; உயர்த்தப்பட்ட மண் மேட்டில் நடவும்.",
+      "warning_en": "Prone to root rot in standing water; plant strictly on well-drained soil or raised ridges."
+    },
+    "references": [
+      "TNAU Agritech Portal — Medicinal Plants for Dryland Borders",
+      "National Medicinal Plants Board — Aloe vera Cultivation Guide"
+    ]
+  },
+  {
+    "plant_id": "BF_027",
+    "tamil_name": "வேம்பு",
+    "english_name": "Neem / Vembu",
+    "botanical_name": "Azadirachta indica",
+    "family": "Meliaceae",
+    "thinai_suitability": ["Paalai", "Mullai", "Kurinji", "Marutham"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly", "Alluvial_Clay"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion", "Insect_Pests"],
+    "secondary_benefits": ["Medicinal", "Timber_Income", "Green_Manure", "Bee_Forage", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "நாற்றங்கால் கன்றுகள் அல்லது புதிய விதைகள் (Saplings / Fresh Seeds)",
+      "propagation_en": "6-month nursery saplings or freshly collected seeds",
+      "spacing_ft": 10,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 36,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை வயல் பக்கக் கிளைகளைக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune crop-facing branches once a year to balance shade and wind protection",
+      "warning_ta": "தொடர் நீர் தேக்கத்தைத் தாங்காது; முதிர்ந்த மரங்களின் கீழ் நிழல் அதிகம் இருப்பதால் பயிர்களுக்கு 6 அடி இடைவெளி விடவும்.",
+      "warning_en": "Does not tolerate prolonged waterlogging; leave 6-ft crop clearance for sunlight."
+    },
+    "references": [
+      "TNAU — Neem in Dryland Agroforestry & Organic Pest Control",
+      "Sangam Literature — Paalai Landscape Native Flora"
+    ]
+  },
+  {
+    "plant_id": "BF_028",
+    "tamil_name": "இருப்பை",
+    "english_name": "Indian Butter Tree / Iluppai",
+    "botanical_name": "Madhuca longifolia",
+    "family": "Sapotaceae",
+    "thinai_suitability": ["Paalai", "Mullai"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Low",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Wind_Erosion"],
+    "secondary_benefits": ["Timber_Income", "Fruit_Edible", "Medicinal", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "புதிய விதைகளிலிருந்து வளர்க்கப்பட்ட கன்றுகள் (Nursery Saplings)",
+      "propagation_en": "Polybag saplings raised from fresh seeds (low viability if stored)",
+      "spacing_ft": 15,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 48,
+      "pruning_frequency_ta": "முதல் 3 ஆண்டுகளில் கீழ் பக்கக் கிளைகளை மட்டும் சீரமைக்கவும்",
+      "pruning_frequency_en": "Shape lower branches in first 3 years; very low maintenance thereafter",
+      "warning_ta": "ஆரம்ப 2 ஆண்டுகள் கால்நடை மேய்ச்சலிலிருந்து பாதுகாப்புத் தேவை; ஆழமான வேர்கள் உள்ளதால் வயல் வரப்பில் இடைவெளி விட்டு நடவும்.",
+      "warning_en": "Protect young saplings from grazing for 2 years; deep taproot suits dry boundaries."
+    },
+    "references": [
+      "Sangam Literature (Akananuru & Natrinai) — Paalai Iluppai Trees",
+      "TNAU — Tree-Borne Oilseeds & Dryland Agroforestry"
+    ]
+  },
+  {
+    "plant_id": "BF_029",
+    "tamil_name": "இலந்தை",
+    "english_name": "Indian Jujube / Elanthai",
+    "botanical_name": "Ziziphus mauritiana",
+    "family": "Rhamnaceae",
+    "thinai_suitability": ["Paalai", "Mullai", "Neithal"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly", "Sandy_Saline"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers", "Wind_Erosion"],
+    "secondary_benefits": ["Fruit_Edible", "Fodder", "Fuelwood", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "விதை அல்லது ஒட்டுக் கன்றுகள் (Seeds / Budded Saplings)",
+      "propagation_en": "Direct seed sowing or budded nursery saplings",
+      "spacing_ft": 8,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 18,
+      "pruning_frequency_ta": "கோடைக்காலத்தில் (ஏப்ரல்-மே) கடுமையான கவாத்து செய்தால் அதிக பழங்கள் கிடைக்கும்",
+      "pruning_frequency_en": "Prune heavily in April-May to boost fruit yield and thorny density",
+      "warning_ta": "கூர்மையான முட்கள் கொண்டது; கவாத்து செய்த முள் கிளைகளை முதல் ஆண்டு தற்காலிக வேலியாகப் பயன்படுத்தலாம்.",
+      "warning_en": "Thorny prunings make excellent dead-fence reinforcement during Year 1."
+    },
+    "references": [
+      "ICAR-CIAH — Arid Horticulture & Ber Live Fence Systems",
+      "TNAU Agritech Portal — Dryland Fruit Crops"
+    ]
+  },
+  {
+    "plant_id": "BF_030",
+    "tamil_name": "காட்டாமணக்கு",
+    "english_name": "Physic Nut / Kattamanakku",
+    "botanical_name": "Jatropha curcas",
+    "family": "Euphorbiaceae",
+    "thinai_suitability": ["Paalai", "Mullai", "Kurinji"],
+    "soil_types": ["Black_Soil", "Red_Soil", "Gravelly", "Sandy_Saline"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": false,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Outer_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers", "Wind_Erosion"],
+    "secondary_benefits": ["Green_Manure", "Zero_Maintenance"],
+    "planting_method": {
+      "propagation_ta": "2 அடி நீளமுள்ள முதிர்ந்த குச்சிகள் அல்லது விதைகள் (Stem Cuttings / Seeds)",
+      "propagation_en": "2-ft mature stem cuttings planted directly at monsoon onset",
+      "spacing_ft": 1.5,
+      "rows_recommended": 2,
+      "best_seasons": ["Aadi (Jul-Aug)", "Aippasi (Oct-Nov)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 10,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை 5 அடி உயரத்தில் கவாத்து செய்தால் அடர்ந்த கிளைகள் வளரும்",
+      "pruning_frequency_en": "Prune annually to 5 ft height to encourage dense lateral branching",
+      "warning_ta": "இதன் விதைகள் மற்றும் பால் நச்சுத்தன்மை கொண்டது; குழந்தைகள் மற்றும் கால்நடைகள் விதைகளை உண்ணாமல் கவனிக்கவும். கவாத்து செய்யும்போது கண்ணாடி அணியவும்.",
+      "warning_en": "Seeds and latex sap are toxic if ingested and irritate eyes; wear eye protection while pruning."
+    },
+    "references": [
+      "TNAU Agritech Portal — Jatropha Live Fence for Dryland Farms",
+      "ICRISAT — Unpalatable Bio-Fence Hedges for Smallholders"
+    ]
+  },
+  {
+    "plant_id": "BF_031",
+    "tamil_name": "நாட்டுக் கருவேலம்",
+    "english_name": "Babul / Native Karuvelam",
+    "botanical_name": "Acacia nilotica",
+    "family": "Fabaceae",
+    "thinai_suitability": ["Paalai", "Mullai", "Marutham"],
+    "soil_types": ["Black_Soil", "Alluvial_Clay", "Red_Soil"],
+    "water_requirement": "Zero_to_Low",
+    "waterlogging_tolerance": true,
+    "salinity_tolerance": "Moderate",
+    "fence_layer": "Core_Layer",
+    "protection_against": ["Cattle_Goats", "Trespassers", "Wind_Erosion"],
+    "secondary_benefits": ["Timber_Income", "Fodder", "Fuelwood", "Medicinal", "Bee_Forage"],
+    "planting_method": {
+      "propagation_ta": "வெந்நீரில் ஊறவைத்த விதைகள் அல்லது கன்றுகள் (Pre-treated Seeds / Saplings)",
+      "propagation_en": "Hot-water soaked seeds or nursery saplings along dry tank/farm bunds",
+      "spacing_ft": 8,
+      "rows_recommended": 1,
+      "best_seasons": ["Aadi (Jul-Aug)", "Purattasi (Sep-Oct)"]
+    },
+    "challenges_and_care": {
+      "maturity_months": 30,
+      "pruning_frequency_ta": "ஆண்டுக்கு ஒருமுறை கீழ் முள் கிளைகளைக் கவாத்து செய்யவும்",
+      "pruning_frequency_en": "Prune lower thorny branches once yearly; pods provide nutritious dry-season fodder",
+      "warning_ta": "சீமைக் கருவேலத்திற்கு (Prosopis juliflora) மாற்றான பாதுகாப்பான நாட்டு மரம்; முட்கள் கூர்மையானவை என்பதால் நடைபாதையில் கவனம் தேவை.",
+      "warning_en": "Native non-invasive alternative to Prosopis juliflora; keep sharp thorns cleared near walkways."
+    },
+    "references": [
+      "TNAU — Native Tank-Bund Agroforestry (Acacia nilotica vs Invasive Prosopis)",
+      "Madras High Court & Tamil Nadu Forest Dept Ecological Restoration Notes"
+    ]
+  }
+]

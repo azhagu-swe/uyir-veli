@@ -1,0 +1,132 @@
+{
+  "thinais": {
+    "Kurinji": {
+      "id": "Kurinji",
+      "tamil_name": "குறிஞ்சி",
+      "english_name": "Kurinji (Hills & Foothills)",
+      "subtitle_ta": "மலையும் மலை சார்ந்த இடமும்",
+      "subtitle_en": "Mountains, Hill Slopes & Forest Corridors",
+      "literary_quote_ta": "வேரல் வேலி — நற்றிணை, புறநானூறு",
+      "literary_quote_en": "\"Veral Veli\" (Bamboo Fence) — Natrinai & Purananuru",
+      "literary_note_ta": "பண்டைய தமிழர்கள் தினைப்புனங்களை யானை, பன்றிகளிடமிருந்து காக்க 'வேரல் வேலி' (சிறு மூங்கில் வேலி) மற்றும் 'முள் மிடை வேலி' அமைத்தனர்.",
+      "literary_note_en": "Sangam farmers protected hillside millet plots using 'Veral Veli' (thorny bamboo) and dense thorny barriers.",
+      "typical_soils": ["Gravelly", "Red_Soil"],
+      "default_soil": "Gravelly",
+      "default_water": "Moderate",
+      "soil_water_cue_ta": "சரளை மண் · அதிக மழை (வழிந்தோடும்)",
+      "soil_water_cue_en": "Gravelly slopes · High draining rainfall"
+    },
+    "Mullai": {
+      "id": "Mullai",
+      "tamil_name": "முல்லை",
+      "english_name": "Mullai (Forest Edge & Red Soil)",
+      "subtitle_ta": "காடும் காடு சார்ந்த இடமும்",
+      "subtitle_en": "Woodland Pastures & Red Loamy Tracts",
+      "literary_quote_ta": "பருத்தி வேலி — புறநானூறு 324",
+      "literary_quote_en": "\"Paruthi Veli\" & Thorny Hedges — Purananuru 324",
+      "literary_note_ta": "ஆயர்களும் வேட்டுவரும் கால்நடைகளைப் பாதுகாக்கவும் மேய்ச்சல் நிலங்களைப் பிரிக்கவும் 'பருத்தி வேலி' மற்றும் 'உடைமர முள்வேலி' வளர்த்தனர்.",
+      "literary_note_en": "Pastoral Mullai landscapes used thorny live hedges to divide grazing grounds and shelter livestock from winds.",
+      "typical_soils": ["Red_Soil", "Gravelly"],
+      "default_soil": "Red_Soil",
+      "default_water": "Low",
+      "soil_water_cue_ta": "செம்மண் · மிதமான / கிணற்றுப் பாசனம்",
+      "soil_water_cue_en": "Red loamy soil · Rainfed / well irrigation"
+    },
+    "Marutham": {
+      "id": "Marutham",
+      "tamil_name": "மருதம்",
+      "english_name": "Marutham (Irrigated Fields & Delta)",
+      "subtitle_ta": "வயலும் வயல் சார்ந்த இடமும்",
+      "subtitle_en": "Riverine Plains, Paddy Bunds & Alluvial Tracts",
+      "literary_quote_ta": "இட்டேரி உயிர் வேலி — மரபு வேளாண்மை",
+      "literary_quote_en": "\"Itteri\" Living Field Lanes — Traditional Agroecology",
+      "literary_note_ta": "மருத நில வயல்களுக்கு இடைப்பட்ட 'இட்டேரி' பாதைகளில் பூச்சி விரட்டி மற்றும் பசுந்தாள் உரத் தாவரங்கள் நுண்ணுயிர் மண்டலத்தை உருவாக்கின.",
+      "literary_note_en": "Marutham 'Itteri' lanes lined with pest-repellent and green-manure shrubs created thriving micro-climates around paddy fields.",
+      "typical_soils": ["Alluvial_Clay"],
+      "default_soil": "Alluvial_Clay",
+      "default_water": "High_Waterlogged",
+      "soil_water_cue_ta": "வண்டல் / களிமண் · அதிக நீர் / ஆற்றுப் பாசனம்",
+      "soil_water_cue_en": "Alluvial clay · Abundant / seasonal waterlogging"
+    },
+    "Neithal": {
+      "id": "Neithal",
+      "tamil_name": "நெய்தல்",
+      "english_name": "Neithal (Coastal & Saline Tracts)",
+      "subtitle_ta": "கடலும் கடல் சார்ந்த இடமும்",
+      "subtitle_en": "Coastal Dunes, Estuaries & Saline Soils",
+      "literary_quote_ta": "கானல் சோலை அரண் — நற்றிணை",
+      "literary_quote_en": "\"Kaanal\" Coastal Grove Bioshield — Natrinai",
+      "literary_note_ta": "கடற்கரை 'கானல்' சோலைகளில் புன்னை, தாழை, பனை ஆகியவை புயல் மற்றும் உப்புக் காற்றைத் தடுக்கும் இயற்கை அரணாக அமைந்தன.",
+      "literary_note_en": "Natrinai records coastal 'Kaanal' groves of Punnai, Thazhai, and Palmyra shielding inland soil from salt spray and cyclones.",
+      "typical_soils": ["Sandy_Saline"],
+      "default_soil": "Sandy_Saline",
+      "default_water": "Moderate",
+      "soil_water_cue_ta": "மணல் / உவர் மண் · உப்புக் காற்று & புயல்",
+      "soil_water_cue_en": "Sandy saline soil · Salt spray & cyclonic wind"
+    },
+    "Paalai": {
+      "id": "Paalai",
+      "tamil_name": "பாலை",
+      "english_name": "Paalai (Arid Drylands & Black Soil)",
+      "subtitle_ta": "சுரமும் சுரம் சார்ந்த வறண்ட இடமும்",
+      "subtitle_en": "Semi-Arid Rainfed Plains & Black Cotton Soil",
+      "literary_quote_ta": "கள்ளி, இருப்பை, வேம்பு — சங்கப் பாலை மரபு",
+      "literary_quote_en": "Spurge, Iluppai & Neem — Sangam Arid Ecology",
+      "literary_note_ta": "கடுமையான கோடையைத் தாங்கி வளரும் கள்ளி, இருப்பை, வேம்பு ஆகியவை மானாவாரி நிலங்களைக் காக்கும் பூஜ்ஜிய நீர் அரண்கள்.",
+      "literary_note_en": "Drought-hardy native succulents and deep-rooted trees form zero-irrigation shields across arid black-soil tracts.",
+      "typical_soils": ["Black_Soil", "Gravelly"],
+      "default_soil": "Black_Soil",
+      "default_water": "Zero_Rainfed",
+      "soil_water_cue_ta": "கரிசல் / தரிசு மண் · மானாவாரி (நீர் இன்றி)",
+      "soil_water_cue_en": "Black / dry soil · Zero-irrigation rainfed"
+    }
+  },
+  "alerts": {
+    "invasive_prosopis": {
+      "alert_id": "ALERT_INVASIVE_PROSOPIS",
+      "severity": "critical",
+      "title_ta": "எச்சரிக்கை: சீமைக் கருவேலம் (Prosopis juliflora) முற்றிலும் தவிர்க்கவும்",
+      "title_en": "Critical Warning: Strictly Avoid Invasive Prosopis juliflora (Seemai Karuvelam)",
+      "description_ta": "பாலை மற்றும் முல்லை நிலங்களில் சீமைக் கருவேலம் தானாக வளர்ந்து நிலத்தடி நீரை முழுமையாக உறிஞ்சி மண் வளத்தை அழிக்கும். இதற்குப் பதிலாக நாட்டுக் கருவேலம் (Acacia nilotica) அல்லது கிளுவை வளர்க்கவும்.",
+      "description_en": "Prosopis juliflora aggressively depletes groundwater and destroys native biodiversity in drylands. Never plant it as a fence; choose native Acacia nilotica (Nattu Karuvelam) or Kiluvai instead."
+    },
+    "elephant_bee_fencing": {
+      "alert_id": "ALERT_ELEPHANT_BEE_FENCE",
+      "severity": "critical",
+      "title_ta": "யானை பாதுகாப்புக் கூடுதல் அமைப்பு: தேனீ வேலி (Bee-Fencing) + அகழி அரண்",
+      "title_en": "Elephant Conflict Add-On: Bee-Fencing (Thenee Veli) + Trench & Agave Buffer",
+      "description_ta": "யானை நடமாட்டம் உள்ள எல்லைகளில் 30 அடிக்கு ஒரு தேனீப் பெட்டியைக் கம்பியில் தொங்கவிடவும். யானைகள் வேலியை அசைக்கும்போது தேனீக்கள் கலைந்து யானைகளை விரட்டும்; இதனுடன் வெளிப்புறத்தில் யானைக் கற்றாழை மற்றும் 6 அடி அகழி அமைத்தால் பாதுகாப்பு இரட்டிப்பாகும்.",
+      "description_en": "Suspend active beehives every 30 ft linked by wire along the perimeter; when elephants disturb the wire, honeybees deter them naturally while yielding honey. Pair with a dense Agave buffer and perimeter trench."
+    },
+    "latex_eye_safety": {
+      "alert_id": "ALERT_LATEX_SAFETY",
+      "severity": "warning",
+      "title_ta": "கள்ளிப் பால் பாதுகாப்பு எச்சரிக்கை (Latex & Sap Caution)",
+      "title_en": "Toxic Latex & Sap Pruning Safety Warning",
+      "description_ta": "சதுரக்கள்ளி, திருகுகள்ளி மற்றும் காட்டாமணக்கு செடிகளை வெட்டும்போது வெளிவரும் வெண்மைப் பால் கண்களில் பட்டால் கடும் எரிச்சல் அல்லது பார்வைப் பாதிப்பு ஏற்படும். கவாத்து செய்யும்போது பாதுகாப்புக் கண்ணாடி மற்றும் கையுறை அணியவும்.",
+      "description_en": "Euphorbia species and Jatropha exude caustic milky latex that causes severe eye and skin injury. Always wear safety goggles, long sleeves, and thick gloves during cutting or pruning."
+    },
+    "waterlogged_bund_prep": {
+      "alert_id": "ALERT_WATERLOGGED_BUND",
+      "severity": "warning",
+      "title_ta": "நீர் தேங்கும் நிலம்: 1 அடி உயர மண் வரப்பு (Raised Bund) அவசியம்",
+      "title_en": "Waterlogged Soil Advisory: Build a 1-Foot Raised Soil Bund (Varappu)",
+      "description_ta": "மழைக்காலத்தில் நீர் தேங்கும் வயல்களில் வேர் அழுகலைத் தடுக்க 1 அடி உயர மண் வரப்பு அமைத்து நடவு செய்யவும். பெரிய மர வேர்கள் பயிருக்குள் இறங்காமல் இருக்க 1.5 அடி ஆழ வடிகால் வாய்க்கால் வெட்டவும்.",
+      "description_en": "Construct a 1-foot raised earthen bund before planting to keep root crowns aerated during monsoon flooding, and cut a 1.5-ft root-pruning trench between trees and paddy crops."
+    },
+    "saline_soil_enrichment": {
+      "alert_id": "ALERT_SALINE_PIT_PREP",
+      "severity": "info",
+      "title_ta": "உவர் / கடற்கரை மணல் நடவுத் தயாரிப்பு",
+      "title_en": "Coastal & Saline Planting Pit Enrichment",
+      "description_ta": "கடற்கரை மணலில் சத்துக்கள் குறைவாக இருக்கும் என்பதால் நடவுக் குழிகளில் வண்டல் மண், தென்னை நார்க்கழிவு (Coir pith) மற்றும் தொழு உரம் கலந்து நடவும். சவுக்கு இலைகள் மக்காமல் தங்கி அமிலத்தன்மை ஏற்படுத்தாமல் அவ்வப்போது அகற்றவும்.",
+      "description_en": "Coastal sands lack organic retention—amend each planting pit with alluvial silt, composted coir pith, and farmyard manure. Rake fallen Casuarina needles periodically to prevent allelopathy."
+    }
+  },
+  "general_mitigations": {
+    "year_one_protection_ta": "முதல் 1–2 ஆண்டுகள் கன்றுகள் வளரும் வரை காய்ந்த முள் கிளைகள் (Dead fence) அல்லது மூங்கில் தட்டிகளைக் கட்டி கால்நடைகள் மற்றும் காட்டு விலங்குகளிடமிருந்து பாதுகாக்கவும்.",
+    "year_one_protection_en": "During Years 1–2 while saplings establish, erect a temporary dead-wood thorny brush fence or bamboo screen to prevent trampling and grazing.",
+    "shade_management_ta": "பல அடுக்கு முறை: வெளிப்புறம் முள் தடுப்பு, நடுவில் உயரமான மரங்கள், உட்புறம் 5–6 அடி புதர்கள் வைத்து ஆண்டுதோறும் கோடைக்கு முன் கவாத்து செய்யவும். இடைவெளி ஏற்பட்டால் பிரண்டை அல்லது வேலிப்பருத்தி படர விடவும்.",
+    "shade_management_en": "Maintain a 3-tier height profile and prune annually before summer to prevent crop shading. Immediately patch gaps with Agave, Veldt Grape (Pirandai), or Pergularia vines."
+  }
+}

@@ -1,0 +1,96 @@
+import React, { useEffect, useId, useRef } from 'react';
+import { X } from 'lucide-react';
+
+export interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  closeLabel: string;
+  maxWidthClass?: string;
+  headerActions?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+/**
+ * Accessible dialog primitive supporting Escape dismissal, backdrop click,
+ * body scroll locking, and focus restoration to the triggering element.
+ */
+export const Modal: React.FC<ModalProps> = ({
+  isOpen,
+  onClose,
+  title,
+  closeLabel,
+  maxWidthClass = 'max-w-lg',
+  headerActions,
+  children,
+}) => {
+  const titleId = useId();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
+    >
+      <div
+        className={`w-full ${maxWidthClass} rounded-2xl border border-stone-200 bg-white shadow-xl flex flex-col max-h-[85vh] overflow-hidden`}
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-5 py-4">
+          <h3 id={titleId} className="text-base font-bold text-stone-900">
+            {title}
+          </h3>
+          <div className="flex items-center gap-2 shrink-0">
+            {headerActions}
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label={closeLabel}
+              onClick={onClose}
+              className="inline-flex items-center justify-center rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors min-h-[36px] min-w-[36px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+};

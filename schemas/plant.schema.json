@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://uyir-veli.org/schemas/plant.schema.json",
+  "title": "Uyir Veli Botanical Dataset Schema",
+  "description": "Strict JSON Schema for Tamil Nadu Ainthinai bio-fencing plant species.",
+  "type": "array",
+  "minItems": 25,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "plant_id",
+      "tamil_name",
+      "english_name",
+      "botanical_name",
+      "family",
+      "thinai_suitability",
+      "soil_types",
+      "water_requirement",
+      "waterlogging_tolerance",
+      "salinity_tolerance",
+      "fence_layer",
+      "protection_against",
+      "secondary_benefits",
+      "planting_method",
+      "challenges_and_care",
+      "references"
+    ],
+    "properties": {
+      "plant_id": {
+        "type": "string",
+        "pattern": "^BF_[0-9]{3}$"
+      },
+      "tamil_name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "english_name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "botanical_name": {
+        "type": "string",
+        "minLength": 3,
+        "not": {
+          "pattern": "[Pp]rosopis\\s+[Jj]uliflora|[Ll]antana\\s+[Cc]amara"
+        }
+      },
+      "family": {
+        "type": "string",
+        "minLength": 2
+      },
+      "thinai_suitability": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": ["Kurinji", "Mullai", "Marutham", "Neithal", "Paalai"]
+        }
+      },
+      "soil_types": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "Red_Soil",
+            "Black_Soil",
+            "Alluvial_Clay",
+            "Sandy_Saline",
+            "Gravelly"
+          ]
+        }
+      },
+      "water_requirement": {
+        "type": "string",
+        "enum": ["Zero_to_Low", "Moderate", "High"]
+      },
+      "waterlogging_tolerance": {
+        "type": "boolean"
+      },
+      "salinity_tolerance": {
+        "type": "string",
+        "enum": ["None", "Low", "Moderate", "High"]
+      },
+      "fence_layer": {
+        "type": "string",
+        "enum": ["Outer_Layer", "Core_Layer", "Inner_Layer"]
+      },
+      "protection_against": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "Elephants",
+            "Wild_Boar",
+            "Cattle_Goats",
+            "Small_Animals_Birds",
+            "Wind_Erosion",
+            "Fire",
+            "Insect_Pests",
+            "Trespassers"
+          ]
+        }
+      },
+      "secondary_benefits": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "Fodder",
+            "Timber_Income",
+            "Fruit_Edible",
+            "Green_Manure",
+            "Medicinal",
+            "Bee_Forage",
+            "Fuelwood",
+            "Zero_Maintenance"
+          ]
+        }
+      },
+      "planting_method": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "propagation_ta",
+          "propagation_en",
+          "spacing_ft",
+          "rows_recommended",
+          "best_seasons"
+        ],
+        "properties": {
+          "propagation_ta": {
+            "type": "string",
+            "minLength": 1
+          },
+          "propagation_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spacing_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rows_recommended": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "best_seasons": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        }
+      },
+      "challenges_and_care": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "maturity_months",
+          "pruning_frequency_ta",
+          "pruning_frequency_en",
+          "warning_ta",
+          "warning_en"
+        ],
+        "properties": {
+          "maturity_months": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pruning_frequency_ta": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pruning_frequency_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "warning_ta": {
+            "type": "string",
+            "minLength": 1
+          },
+          "warning_en": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "references": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    }
+  }
+}

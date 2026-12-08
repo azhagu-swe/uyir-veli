@@ -1,0 +1,174 @@
+import React from 'react';
+import { ArrowRight, Compass } from 'lucide-react';
+import type { Dictionary } from '../../i18n/index.ts';
+import type {
+  Language,
+  RulesConfig,
+  ThinaiId,
+  ThinaiInput,
+} from '../../types/index.ts';
+import { BrandLogo } from '../components/BrandLogo.tsx';
+import { ThinaiIllustration } from '../components/ThinaiIcons.tsx';
+
+interface HomeScreenProps {
+  lang: Language;
+  rules: RulesConfig;
+  t: Dictionary;
+  onSelectThinai: (thinai: ThinaiInput) => void;
+}
+
+const THINAI_ORDER: ThinaiId[] = [
+  'Kurinji',
+  'Mullai',
+  'Marutham',
+  'Neithal',
+  'Paalai',
+];
+
+export const HomeScreen: React.FC<HomeScreenProps> = ({
+  lang,
+  rules,
+  t,
+  onSelectThinai,
+}) => {
+  return (
+    <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      {/* Editorial Hero Section */}
+      <section className="flex flex-col sm:flex-row sm:items-center gap-6 max-w-4xl">
+        <BrandLogo
+          className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 drop-shadow-sm"
+          label={t.app.title}
+        />
+        <div className="max-w-3xl">
+          <p className="text-xs sm:text-sm font-semibold text-earth tracking-wide">
+            {t.home.kicker}
+          </p>
+          <h1 className="mt-2.5 text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 leading-snug">
+            {t.home.heroTitle}
+          </h1>
+          <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
+            {t.home.heroDesc}
+          </p>
+        </div>
+      </section>
+
+      {/* Key Value Pillars (Clean unboxed hairline strip) */}
+      <section className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 border-y border-stone-200 py-5">
+        <div>
+          <h2 className="text-sm font-bold text-stone-900">
+            {t.home.feature1Title}
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            {t.home.feature1Desc}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-sm font-bold text-stone-900">
+            {t.home.feature2Title}
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            {t.home.feature2Desc}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-sm font-bold text-stone-900">
+            {t.home.feature3Title}
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            {t.home.feature3Desc}
+          </p>
+        </div>
+      </section>
+
+      {/* Primary Action Grid: 5 Thinai Cards + Unknown Helper Card */}
+      <section className="mt-10" aria-labelledby="thinai-grid-heading">
+        <div className="mb-6">
+          <h2
+            id="thinai-grid-heading"
+            className="text-xl sm:text-2xl font-bold text-stone-900"
+          >
+            {t.home.selectPrompt}
+          </h2>
+          <p className="mt-1.5 text-sm text-stone-600">
+            {t.home.selectSubprompt}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {THINAI_ORDER.map((id) => {
+            const meta = rules.thinais[id];
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onSelectThinai(id)}
+                className="tactile-press group flex flex-col justify-between text-left rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-sm hover:border-brand hover:bg-emerald-50/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-h-[210px]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <ThinaiIllustration thinai={id} className="w-12 h-12 shrink-0" />
+                    <ArrowRight
+                      className="w-5 h-5 text-stone-400 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-bold text-stone-900 group-hover:text-brand transition-colors">
+                    {lang === 'ta' ? meta.tamil_name : meta.english_name}
+                  </h3>
+                  <p className="mt-1 text-sm text-stone-600">
+                    {lang === 'ta' ? meta.subtitle_ta : meta.subtitle_en}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-stone-100 space-y-1.5">
+                  <p className="text-xs font-medium text-earth">
+                    {lang === 'ta'
+                      ? meta.literary_quote_ta
+                      : meta.literary_quote_en}
+                  </p>
+                  <p className="text-xs text-stone-500">
+                    {lang === 'ta'
+                      ? meta.soil_water_cue_ta
+                      : meta.soil_water_cue_en}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+
+          {/* 6th Card: Guided Soil & Water Identification */}
+          <button
+            type="button"
+            onClick={() => onSelectThinai('Unknown')}
+            className="tactile-press group flex flex-col justify-between text-left rounded-2xl border border-dashed border-earth/60 bg-stone-50 p-5 sm:p-6 shadow-2xs hover:shadow-sm hover:border-brand hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-h-[210px]"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-earth/10 text-earth shrink-0">
+                  <Compass className="w-6 h-6" aria-hidden="true" />
+                </span>
+                <ArrowRight
+                  className="w-5 h-5 text-earth group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-stone-900">
+                {t.home.unknownTitle}
+              </h3>
+              <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                {t.home.unknownDesc}
+              </p>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-stone-200/80">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                {t.home.unknownCta}
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+};
