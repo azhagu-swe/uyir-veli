@@ -31,6 +31,7 @@ jobs:
           cache: "npm"
 
       - name: Setup Pages
+        id: pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
@@ -46,9 +47,21 @@ jobs:
       - name: Typecheck
         run: npm run lint
 
-      - name: Build with Vite
+      - name: Configure Vite base path
         env:
-          VITE_BASE_PATH: /uyir-veli/
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ -z "$PAGES_ORIGIN" ]; then
+            BASE="/uyir-veli/"
+          elif [ -z "$PAGES_BASE_PATH" ] || [ "$PAGES_BASE_PATH" = "/" ]; then
+            BASE="/"
+          else
+            BASE="${PAGES_BASE_PATH%/}/"
+          fi
+          echo "VITE_BASE_PATH=$BASE" >> "$GITHUB_ENV"
+
+      - name: Build with Vite
         run: npm run build
 
       - name: Verify static export & add .nojekyll / 404.html
@@ -59,6 +72,9 @@ jobs:
           test -f dist/theme-init.js
           touch dist/.nojekyll
           cp dist/index.html dist/404.html
+          test -f dist/.nojekyll
+          test -f dist/404.html
+          ! grep -qE '%BASE_URL%|/src/main\.tsx' dist/index.html
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
