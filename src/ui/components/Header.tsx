@@ -5,7 +5,7 @@ import { BrandLogo } from './BrandLogo.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
 import { SettingsModal } from './SettingsModal.tsx';
 
-export type AppScreen = 'home' | 'wizard' | 'dashboard';
+export type AppScreen = 'home' | 'wizard' | 'dashboard' | 'book';
 
 interface HeaderProps {
   screen: AppScreen;
@@ -49,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Zone 2: Step navigation + subtle offline readiness */}
         <nav
           aria-label={t.nav.primaryNavAria}
-          className="hidden md:flex items-center gap-6 text-sm font-medium"
+          className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium"
         >
           <button
             type="button"
@@ -87,6 +87,17 @@ export const Header: React.FC<HeaderProps> = ({
           >
             {t.nav.blueprint}
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('book')}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
+              screen === 'book'
+                ? 'text-brand font-semibold underline underline-offset-8 decoration-2'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            {t.nav.book}
+          </button>
           <span
             className="inline-flex items-center gap-1.5 text-xs text-stone-500 whitespace-nowrap shrink-0 pl-2 border-l border-stone-200"
             title={statusLabel}
@@ -102,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-hidden="true"
               />
             )}
-            <span>{isOnline ? (swReady ? t.app.offlineReady : t.app.cachingOffline) : t.app.offlineMode}</span>
+            <span className="hidden lg:inline">{isOnline ? (swReady ? t.app.offlineReady : t.app.cachingOffline) : t.app.offlineMode}</span>
           </span>
         </nav>
 
@@ -171,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Step Navigation Bar (< md) */}
       <nav
         aria-label={t.nav.mobileNavAria}
-        className="md:hidden border-t border-stone-200/80 bg-white/90 px-2 py-1.5 grid grid-cols-3 gap-1 text-xs font-medium"
+        className="md:hidden border-t border-stone-200/80 bg-white/90 px-2 py-1.5 grid grid-cols-4 gap-1 text-xs font-medium"
       >
         <button
           type="button"
@@ -211,6 +222,18 @@ export const Header: React.FC<HeaderProps> = ({
           }`}
         >
           3. {t.nav.blueprint}
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('book')}
+          aria-current={screen === 'book' ? 'step' : undefined}
+          className={`rounded-lg py-2 px-2 text-center leading-snug truncate transition-colors min-h-[38px] ${
+            screen === 'book'
+              ? 'bg-brand/10 text-brand font-bold'
+              : 'text-stone-600 hover:text-stone-900'
+          }`}
+        >
+          4. {t.nav.book}
         </button>
       </nav>
 

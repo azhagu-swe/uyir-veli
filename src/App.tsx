@@ -21,6 +21,7 @@ import { Header, type AppScreen } from './ui/components/Header.tsx';
 import { PrintReport } from './ui/components/PrintReport.tsx';
 import { DashboardScreen } from './ui/screens/DashboardScreen.tsx';
 import { HomeScreen } from './ui/screens/HomeScreen.tsx';
+import { BookScreen } from './ui/screens/BookScreen.tsx';
 import { WizardScreen } from './ui/screens/WizardScreen.tsx';
 
 const CANONICAL_PLANTS = plantsData as PlantSpecies[];
@@ -217,7 +218,7 @@ export default function App() {
         setScreen('wizard');
         return;
       }
-      if (target === 'home' || target === 'wizard' || target === 'dashboard') {
+      if (target === 'home' || target === 'wizard' || target === 'dashboard' || target === 'book') {
         setScreen(target);
       } else {
         setScreen('home');
@@ -313,6 +314,10 @@ export default function App() {
             onBackHome={() => handleNavigate('home')}
             onGenerate={handleGeneratePlan}
           />
+        )}
+
+        {screen === 'book' && (
+          <BookScreen lang={lang} t={t} format={format} />
         )}
 
         {screen === 'dashboard' && plan && (

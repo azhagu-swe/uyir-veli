@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export interface ModalProps {
@@ -57,7 +58,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   if (!isOpen) return null;
 
-  return (
+  const dialog = (
     <div
       role="dialog"
       aria-modal="true"
@@ -93,4 +94,9 @@ export const Modal: React.FC<ModalProps> = ({
       </div>
     </div>
   );
+
+  // Portal to <body> so modals escape any ancestor stacking context
+  // (e.g. the sticky header's backdrop-blur) and always cover the viewport.
+  if (typeof document === 'undefined') return dialog;
+  return createPortal(dialog, document.body);
 };

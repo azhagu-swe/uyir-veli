@@ -18,6 +18,7 @@
     "home": "Thinai",
     "wizard": "Land Details",
     "blueprint": "Blueprint",
+    "book": "Book",
     "primaryNavAria": "Primary navigation",
     "mobileNavAria": "Mobile navigation",
     "languageSwitcherAria": "Language switcher"
@@ -141,6 +142,20 @@
     "Bee_Forage": "Bee Forage",
     "Fuelwood": "Fuelwood",
     "Zero_Maintenance": "Low Maintenance"
+  },
+  "book": {
+    "title": "The Itteri Book",
+    "subtitle": "Ainthinai living boundaries from Sangam literature to modern agroecology",
+    "chaptersHeading": "Chapters",
+    "loading": "Loading chapter…",
+    "prevChapter": "Previous topic",
+    "nextChapter": "Next topic",
+    "chapterMenuAria": "Book chapters",
+    "contentAria": "Chapter content",
+    "errorLoading": "This chapter could not be loaded. Please try again.",
+    "retry": "Try again",
+    "chapterCount": "Chapter {{current}} of {{total}}",
+    "backToTop": "Back to top"
   },
   "dashboard": {
     "inferredNote": "Auto-detected from Soil & Water",
