@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       '*.md': {
-        loaders: ['raw-loader'],
+        loaders: ['./scripts/raw-md-loader.cjs'],
         as: '*.js',
       },
     },
