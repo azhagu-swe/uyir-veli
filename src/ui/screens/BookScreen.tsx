@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
@@ -60,18 +62,24 @@ const CHAPTERS: ChapterMeta[] = [
 ];
 
 // Each chapter is a separate raw-markdown chunk, loaded only when opened.
-const chapterModules = import.meta.glob('../../../book/*.md', {
-  query: '?raw',
-  import: 'default',
-}) as Record<string, () => Promise<string>>;
-
-const CHAPTER_LOADERS: Record<string, () => Promise<string>> = {};
-for (const [path, loader] of Object.entries(chapterModules)) {
-  const file = path.split('/').pop();
-  if (file && CHAPTERS.some((chapter) => chapter.file === file)) {
-    CHAPTER_LOADERS[file] = loader;
-  }
-}
+const CHAPTER_LOADERS: Record<string, () => Promise<string>> = {
+  '00-INDEX-AND-PREFACE.md': () =>
+    import('../../../book/00-INDEX-AND-PREFACE.md').then((m) => m.default),
+  '01-THE-PROBLEM.md': () =>
+    import('../../../book/01-THE-PROBLEM.md').then((m) => m.default),
+  '02-SANGAM-AND-ITTERI.md': () =>
+    import('../../../book/02-SANGAM-AND-ITTERI.md').then((m) => m.default),
+  '03-AINTHINAI-ECOLOGY.md': () =>
+    import('../../../book/03-AINTHINAI-ECOLOGY.md').then((m) => m.default),
+  '04-LIVING-PHARMACY-AND-ECOSYSTEM.md': () =>
+    import('../../../book/04-LIVING-PHARMACY-AND-ECOSYSTEM.md').then((m) => m.default),
+  '05-CHALLENGES-AND-MITIGATION.md': () =>
+    import('../../../book/05-CHALLENGES-AND-MITIGATION.md').then((m) => m.default),
+  '06-ANALYSIS-AND-COMPARISON.md': () =>
+    import('../../../book/06-ANALYSIS-AND-COMPARISON.md').then((m) => m.default),
+  '07-CONCLUSION.md': () =>
+    import('../../../book/07-CONCLUSION.md').then((m) => m.default),
+};
 
 /* ------------------------------------------------------------------ */
 /* Lightweight markdown renderer (headings, quotes, lists, tables,     */
@@ -89,13 +97,31 @@ interface RawListItem {
   text: string;
 }
 
-const INLINE_SOURCE =
-  '(\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*\\n]+\\*|_[^_\\n]+_|`[^`]+`|\\[[^\\]]+\\]\\([^)]+\\))';
+const CHAPTER_INDEX_BY_FILE = new Map<string, number>(
+  CHAPTERS.map((chapter, index) => [chapter.file, index])
+);
+
+const INLINE_BASE_RE =
+  /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\n]+\*|_[^_\n]+_|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+const LINK_RE = /^\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/;
+const EXTERNAL_HREF_RE = /^https?:\/\//i;
+const SAFE_HREF_RE = /^(https?:|mailto:)/i;
+const CRLF_RE = /\r\n?/g;
+const STARTS_BLOCK_A_RE = /^(#{1,6}\s|>|\||```)/;
+const STARTS_BLOCK_B_RE = /^([-*+]|\d+\.)\s/;
+const HR_RE = /^(-{3,}|\*{3,}|_{3,})$/;
+const HEADING_RE = /^(#{1,6})\s+(.*)$/;
+const TABLE_SEP_RE = /^\|?\s*:?-{3,}/;
+const QUOTE_PREFIX_RE = /^>\s?/;
+const LIST_LINE_RE = /^\s*([-*+]|\d+\.)\s+/;
+const LIST_CAPTURE_RE = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
+const TAB_RE = /\t/g;
+const DIGIT_RE = /\d/;
 
 export function isSafeHref(href: string): boolean {
   const trimmed = href.trim();
   if (trimmed.startsWith('#')) return true;
-  return /^(https?:|mailto:)/i.test(trimmed);
+  return SAFE_HREF_RE.test(trimmed);
 }
 
 function renderInline(
@@ -104,9 +130,8 @@ function renderInline(
   ctx: MarkdownContext
 ): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
-  // Fresh regex per call: renderInline recurses, so a shared global regex
-  // would have its lastIndex clobbered by nested calls.
-  const pattern = new RegExp(INLINE_SOURCE, 'g');
+  // Clone precompiled RegExp per call so recursive calls keep independent lastIndex.
+  const pattern = new RegExp(INLINE_BASE_RE);
   let lastIndex = 0;
   let index = 0;
   let match: RegExpExecArray | null;
@@ -134,7 +159,7 @@ function renderInline(
         </code>
       );
     } else if (token.startsWith('[')) {
-      const link = /^\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/.exec(token);
+      const link = LINK_RE.exec(token);
       if (link) {
         const [, label, href] = link;
         const chapterIndex = href.endsWith('.md')
@@ -153,7 +178,7 @@ function renderInline(
             </button>
           );
         } else if (isSafeHref(href)) {
-          const external = /^https?:\/\//i.test(href.trim());
+          const external = EXTERNAL_HREF_RE.test(href.trim());
           nodes.push(
             <a
               key={key}
@@ -250,14 +275,14 @@ function renderList(
 
 function startsBlock(line: string): boolean {
   return (
-    /^(#{1,6}\s|>|\||```)/.test(line) ||
-    /^([-*+]|\d+\.)\s/.test(line) ||
-    /^(-{3,}|\*{3,}|_{3,})$/.test(line)
+    STARTS_BLOCK_A_RE.test(line) ||
+    STARTS_BLOCK_B_RE.test(line) ||
+    HR_RE.test(line)
   );
 }
 
 function renderMarkdown(markdown: string, ctx: MarkdownContext): React.ReactNode {
-  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const lines = markdown.replace(CRLF_RE, '\n').split('\n');
   const blocks: React.ReactNode[] = [];
   let i = 0;
   let key = 0;
@@ -292,14 +317,14 @@ function renderMarkdown(markdown: string, ctx: MarkdownContext): React.ReactNode
     }
 
     // Horizontal rule
-    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+    if (HR_RE.test(line)) {
       blocks.push(<hr key={`b${key++}`} className="my-6 border-stone-200" />);
       i += 1;
       continue;
     }
 
     // Heading
-    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    const heading = HEADING_RE.exec(line);
     if (heading) {
       const level = heading[1].length;
       const content = renderInline(heading[2], `h${key}`, ctx);
@@ -326,7 +351,7 @@ function renderMarkdown(markdown: string, ctx: MarkdownContext): React.ReactNode
     if (
       line.startsWith('|') &&
       i + 1 < lines.length &&
-      /^\|?\s*:?-{3,}/.test(lines[i + 1].trim())
+      TABLE_SEP_RE.test(lines[i + 1].trim())
     ) {
       const rows: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
@@ -375,7 +400,7 @@ function renderMarkdown(markdown: string, ctx: MarkdownContext): React.ReactNode
     if (line.startsWith('>')) {
       const quoteLines: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith('>')) {
-        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        quoteLines.push(lines[i].trim().replace(QUOTE_PREFIX_RE, ''));
         i += 1;
       }
       blocks.push(
@@ -396,14 +421,14 @@ function renderMarkdown(markdown: string, ctx: MarkdownContext): React.ReactNode
     }
 
     // List
-    if (/^\s*([-*+]|\d+\.)\s+/.test(raw)) {
+    if (LIST_LINE_RE.test(raw)) {
       const items: RawListItem[] = [];
-      while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
-        const item = /^(\s*)([-*+]|\d+\.)\s+(.*)$/.exec(lines[i]);
+      while (i < lines.length && LIST_LINE_RE.test(lines[i])) {
+        const item = LIST_CAPTURE_RE.exec(lines[i]);
         if (!item) break;
         items.push({
-          indent: item[1].replace(/\t/g, '  ').length,
-          ordered: /\d/.test(item[2]),
+          indent: item[1].replace(TAB_RE, '  ').length,
+          ordered: DIGIT_RE.test(item[2]),
           text: item[3],
         });
         i += 1;
@@ -501,8 +526,7 @@ export const BookScreen: React.FC<BookScreenProps> = ({ lang, t, format }) => {
 
   const chapterIndexForFile = useCallback((file: string) => {
     const name = file.split('/').pop();
-    const index = CHAPTERS.findIndex((chapter) => chapter.file === name);
-    return index >= 0 ? index : undefined;
+    return name ? CHAPTER_INDEX_BY_FILE.get(name) : undefined;
   }, []);
 
   const markdownContext = useMemo<MarkdownContext>(
@@ -510,9 +534,10 @@ export const BookScreen: React.FC<BookScreenProps> = ({ lang, t, format }) => {
     [chapterIndexForFile, goToChapter]
   );
 
-  const renderedChapter = activeText
-    ? renderMarkdown(activeText, markdownContext)
-    : null;
+  const renderedChapter = useMemo(
+    () => (activeText ? renderMarkdown(activeText, markdownContext) : null),
+    [activeText, markdownContext]
+  );
 
   const renderChapterButtons = (compact: boolean) => (
     <ol className={compact ? 'mt-2 space-y-1' : 'mt-1 space-y-1'}>

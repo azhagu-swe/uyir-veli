@@ -1,3 +1,5 @@
+'use client';
+
 import React, {
   createContext,
   useCallback,
@@ -105,9 +107,16 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [theme, setThemeState] = useState<ThemeId>(detectInitialTheme);
+  const [theme, setThemeState] = useState<ThemeId>('light');
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setThemeState(detectInitialTheme());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     const meta = THEME_META[theme];
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = theme;
@@ -124,7 +133,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch {
       // Ignore storage failures
     }
-  }, [theme]);
+  }, [theme, hydrated]);
 
   const setTheme = useCallback((next: ThemeId) => {
     setThemeState(next);

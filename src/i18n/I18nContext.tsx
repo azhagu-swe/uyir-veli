@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { Language } from '../types/index.ts';
 import {
@@ -22,9 +24,16 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [lang, setLangState] = useState<Language>(detectInitialLanguage);
+  const [lang, setLangState] = useState<Language>('ta');
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setLangState(detectInitialLanguage());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
     }
@@ -33,7 +42,7 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch {
       // Ignore storage access errors
     }
-  }, [lang]);
+  }, [lang, hydrated]);
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);

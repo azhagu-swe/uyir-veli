@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import {
   AlertTriangle,
@@ -18,7 +20,7 @@ interface SpeciesCardProps {
   defaultExpanded?: boolean;
 }
 
-export const SpeciesCard: React.FC<SpeciesCardProps> = ({
+export const SpeciesCard: React.FC<SpeciesCardProps> = React.memo(({
   recommendation,
   lang,
   t,
@@ -204,4 +206,4 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({
       )}
     </article>
   );
-};
+});

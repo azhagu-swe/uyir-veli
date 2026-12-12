@@ -12,10 +12,53 @@ import type {
   WaterAvailability,
 } from '../types/index.ts';
 import { calculatePlantBOM, convertPerimeterToFeet } from './calculator.ts';
-import { filterSurvivingPlants } from './filter.ts';
-import { scorePlant } from './scorer.ts';
+import { passesAgronomicFilters } from './filter.ts';
+import { scorePlant, type ScoredPlant } from './scorer.ts';
 
 const MAX_SPECIES_PER_TIER = 2;
+const PLAN_CACHE_MAX = 16;
+const LATEX_PLANT_RE = /^(Euphorbia|Jatropha)\b/i;
+
+const PLAN_CACHE = new WeakMap<
+  PlantSpecies[],
+  WeakMap<RulesConfig, Map<string, RecommendationResult>>
+>();
+
+function compareScored(a: ScoredPlant, b: ScoredPlant): number {
+  if (b.score !== a.score) return b.score - a.score;
+  if (b.matched_threats.length !== a.matched_threats.length) {
+    return b.matched_threats.length - a.matched_threats.length;
+  }
+  return a.plant.plant_id.localeCompare(b.plant.plant_id);
+}
+
+function finalizeTier(
+  scored: ScoredPlant[],
+  perimeterFt: number
+): PlantRecommendation[] {
+  if (scored.length === 0) return [];
+  if (scored.length > 1) scored.sort(compareScored);
+  const limit = Math.min(MAX_SPECIES_PER_TIER, scored.length);
+  const recs: PlantRecommendation[] = new Array(limit);
+  for (let i = 0; i < limit; i++) {
+    const item = scored[i];
+    recs[i] = {
+      plant: item.plant,
+      score: item.score,
+      matched_threats: item.matched_threats,
+      matched_benefits: item.matched_benefits,
+      bom: calculatePlantBOM(item.plant, perimeterFt),
+    };
+  }
+  return recs;
+}
+
+function anyLatexPlant(recs: PlantRecommendation[]): boolean {
+  for (let i = 0; i < recs.length; i++) {
+    if (LATEX_PLANT_RE.test(recs[i].plant.botanical_name)) return true;
+  }
+  return false;
+}
 
 const TIER_METADATA: Record<
   FenceLayer,
@@ -124,6 +167,23 @@ export function generateBioFencePlan(
   plants: PlantSpecies[],
   rules: RulesConfig
 ): RecommendationResult {
+  let rulesMap = PLAN_CACHE.get(plants);
+  if (!rulesMap) {
+    rulesMap = new WeakMap();
+    PLAN_CACHE.set(plants, rulesMap);
+  }
+  let cache = rulesMap.get(rules);
+  if (!cache) {
+    cache = new Map();
+    rulesMap.set(rules, cache);
+  }
+
+  const cacheKey = `${input.thinai}|${input.soil}|${input.water}|${input.threats.join(',')}|${input.benefits.join(',')}|${input.perimeter.value}|${input.perimeter.unit}`;
+  const cached = cache.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
   const was_thinai_inferred = input.thinai === 'Unknown';
   const resolved_thinai: ThinaiId =
     input.thinai === 'Unknown'
@@ -135,45 +195,32 @@ export function generateBioFencePlan(
     input.perimeter.unit
   );
 
-  // Stage 1: Hard agronomic survival filtering
-  const surviving = filterSurvivingPlants(plants, {
-    soil: input.soil,
-    water: input.water,
-  });
+  // Stages 1–3 collapsed into a single pass: filter, score, and partition by fence layer
+  const outerScored: ScoredPlant[] = [];
+  const coreScored: ScoredPlant[] = [];
+  const innerScored: ScoredPlant[] = [];
+  const filterCriteria = { soil: input.soil, water: input.water };
 
-  // Stage 2: Weighted suitability scoring & deterministic sorting
-  const scored = surviving
-    .map((plant) =>
-      scorePlant(plant, resolved_thinai, input.threats, input.benefits)
-    )
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      if (b.matched_threats.length !== a.matched_threats.length) {
-        return b.matched_threats.length - a.matched_threats.length;
-      }
-      return a.plant.plant_id.localeCompare(b.plant.plant_id);
-    });
+  for (let i = 0; i < plants.length; i++) {
+    const plant = plants[i];
+    if (!passesAgronomicFilters(plant, filterCriteria)) continue;
+    const scored = scorePlant(
+      plant,
+      resolved_thinai,
+      input.threats,
+      input.benefits
+    );
+    if (plant.fence_layer === 'Outer_Layer') outerScored.push(scored);
+    else if (plant.fence_layer === 'Core_Layer') coreScored.push(scored);
+    else innerScored.push(scored);
+  }
 
-  // Stage 3: Partition into 3 tiers (max 2 species per tier) & enrich with BOM
-  const selectForLayer = (layer: FenceLayer): PlantRecommendation[] =>
-    scored
-      .filter((item) => item.plant.fence_layer === layer)
-      .slice(0, MAX_SPECIES_PER_TIER)
-      .map((item) => ({
-        plant: item.plant,
-        score: item.score,
-        matched_threats: item.matched_threats,
-        matched_benefits: item.matched_benefits,
-        bom: calculatePlantBOM(item.plant, perimeter_ft),
-      }));
-
-  const outerRecs = selectForLayer('Outer_Layer');
-  const coreRecs = selectForLayer('Core_Layer');
-  const innerRecs = selectForLayer('Inner_Layer');
+  const outerRecs = finalizeTier(outerScored, perimeter_ft);
+  const coreRecs = finalizeTier(coreScored, perimeter_ft);
+  const innerRecs = finalizeTier(innerScored, perimeter_ft);
 
   // Stage 4: Contextual safety & ecological alerts
   const alerts: RegionalAlert[] = [];
-  const allRecommended = [...outerRecs, ...coreRecs, ...innerRecs];
 
   // Elephant conflict add-on: Bee-Fencing + Trench/Agave buffer
   if (input.threats.includes('Elephants')) {
@@ -190,10 +237,11 @@ export function generateBioFencePlan(
   }
 
   // Latex/sap safety warning whenever Euphorbia or Jatropha species are recommended
-  const hasLatexPlant = allRecommended.some((rec) =>
-    /^(Euphorbia|Jatropha)\b/i.test(rec.plant.botanical_name)
-  );
-  if (hasLatexPlant) {
+  if (
+    anyLatexPlant(outerRecs) ||
+    anyLatexPlant(coreRecs) ||
+    anyLatexPlant(innerRecs)
+  ) {
     alerts.push(rules.alerts.latex_eye_safety);
   }
 
@@ -207,7 +255,7 @@ export function generateBioFencePlan(
     alerts.push(rules.alerts.saline_soil_enrichment);
   }
 
-  return {
+  const result: RecommendationResult = {
     resolved_thinai,
     was_thinai_inferred,
     perimeter_ft,
@@ -219,4 +267,12 @@ export function generateBioFencePlan(
     alerts,
     general_mitigations: { ...rules.general_mitigations },
   };
+
+  if (cache.size >= PLAN_CACHE_MAX) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) cache.delete(oldestKey);
+  }
+  cache.set(cacheKey, result);
+
+  return result;
 }

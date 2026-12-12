@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -66,7 +68,7 @@ function renderAlertStyle(alert: RegionalAlert) {
   };
 }
 
-export const DashboardScreen: React.FC<DashboardScreenProps> = ({
+export const DashboardScreen: React.FC<DashboardScreenProps> = React.memo(({
   lang,
   t,
   input,
@@ -115,37 +117,53 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   }, [tiers, lang]);
 
   const seasonalGroups = useMemo(() => {
-    const seasonMap = new Map<string, string[]>();
+    const seasonMap = new Map<string, Set<string>>();
     for (const row of bomRows) {
       const name =
         lang === 'ta' ? row.rec.plant.tamil_name : row.rec.plant.english_name;
       for (const season of row.rec.plant.planting_method.best_seasons) {
-        const list = seasonMap.get(season) ?? [];
-        if (!list.includes(name)) {
-          list.push(name);
+        let set = seasonMap.get(season);
+        if (!set) {
+          set = new Set<string>();
+          seasonMap.set(season, set);
         }
-        seasonMap.set(season, list);
+        set.add(name);
       }
     }
-    return Array.from(seasonMap.entries());
+    const entries: Array<[string, string[]]> = [];
+    for (const [season, names] of seasonMap) {
+      entries.push([season, Array.from(names)]);
+    }
+    return entries;
   }, [bomRows, lang]);
 
-  const jsonPayload = useMemo(
-    () => formatPlanAsJson(input, result),
-    [input, result]
-  );
+  const jsonCacheRef = useRef<{
+    input: UserInput;
+    result: RecommendationResult;
+    text: string;
+  } | null>(null);
 
-  const handleSelectLayer = (layer: FenceLayer) => {
+  const getJsonPayload = useCallback(() => {
+    const cached = jsonCacheRef.current;
+    if (cached && cached.input === input && cached.result === result) {
+      return cached.text;
+    }
+    const text = formatPlanAsJson(input, result);
+    jsonCacheRef.current = { input, result, text };
+    return text;
+  }, [input, result]);
+
+  const handleSelectLayer = useCallback((layer: FenceLayer) => {
     setActiveLayer(layer);
     const el = document.getElementById(`tier-${layer}`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
+  }, []);
 
   const handleCopyJson = async () => {
     try {
-      await navigator.clipboard.writeText(jsonPayload);
+      await navigator.clipboard.writeText(getJsonPayload());
       setCopiedJson(true);
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopiedJson(false), 2000);
@@ -155,7 +173,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   };
 
   const handleDownloadJson = () => {
-    const blob = new Blob([jsonPayload], { type: 'application/json' });
+    const blob = new Blob([getJsonPayload()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -619,9 +637,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         }
       >
         <pre className="overflow-auto p-5 text-xs font-mono text-stone-800 bg-surface leading-relaxed">
-          {jsonPayload}
+          {showJsonModal ? getJsonPayload() : ''}
         </pre>
       </Modal>
     </main>
   );
-};
+});

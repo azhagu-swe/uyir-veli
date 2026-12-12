@@ -1,10 +1,17 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import React, { useState } from 'react';
 import { CloudCheck, Palette, Settings, WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext.tsx';
 import { useTheme } from '../../theme/ThemeContext.tsx';
 import { BrandLogo } from './BrandLogo.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
-import { SettingsModal } from './SettingsModal.tsx';
+
+const SettingsModal = dynamic(
+  () => import('./SettingsModal.tsx').then((m) => m.SettingsModal),
+  { ssr: false }
+);
 
 export type AppScreen = 'home' | 'wizard' | 'dashboard' | 'book';
 
@@ -261,10 +268,12 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       )}
 
-      <SettingsModal
-        isOpen={showSettings}
-        onClose={() => setShowSettings(false)}
-      />
+      {showSettings && (
+        <SettingsModal
+          isOpen={showSettings}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
     </header>
   );
 };

@@ -47,40 +47,40 @@ jobs:
       - name: Typecheck
         run: npm run lint
 
-      - name: Configure Vite base path
+      - name: Configure Next.js base path
         env:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           if [ -z "$PAGES_ORIGIN" ]; then
-            BASE="/uyir-veli/"
+            BASE="/uyir-veli"
           elif [ -z "$PAGES_BASE_PATH" ] || [ "$PAGES_BASE_PATH" = "/" ]; then
-            BASE="/"
+            BASE=""
           else
-            BASE="${PAGES_BASE_PATH%/}/"
+            BASE="${PAGES_BASE_PATH%/}"
           fi
-          echo "VITE_BASE_PATH=$BASE" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_BASE_PATH=$BASE" >> "$GITHUB_ENV"
 
-      - name: Build with Vite
+      - name: Build with Next.js
         run: npm run build
 
       - name: Verify static export & add .nojekyll / 404.html
         run: |
-          test -f dist/index.html
-          test -f dist/manifest.webmanifest
-          test -f dist/sw.js
-          test -f dist/theme-init.js
-          touch dist/.nojekyll
-          cp dist/index.html dist/404.html
-          test -f dist/.nojekyll
-          test -f dist/404.html
-          ! grep -qE '%BASE_URL%|/src/main\.tsx' dist/index.html
+          test -f out/index.html
+          test -f out/manifest.webmanifest
+          test -f out/sw.js
+          test -f out/theme-init.js
+          touch out/.nojekyll
+          cp out/index.html out/404.html
+          test -f out/.nojekyll
+          test -f out/404.html
+          ! grep -qE '/src/main\.tsx' out/index.html
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: ./dist
+          path: ./out
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

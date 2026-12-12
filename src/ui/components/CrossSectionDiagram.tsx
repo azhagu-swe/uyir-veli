@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import type { Dictionary } from '../../i18n/index.ts';
@@ -15,7 +17,7 @@ interface CrossSectionDiagramProps {
   onSelectLayer: (layer: FenceLayer) => void;
 }
 
-export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
+export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = React.memo(({
   lang,
   t,
   result,
@@ -442,4 +444,4 @@ export const CrossSectionDiagram: React.FC<CrossSectionDiagramProps> = ({
       </div>
     </section>
   );
-};
+});

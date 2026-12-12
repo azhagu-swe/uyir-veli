@@ -36,13 +36,24 @@ export function mergeWithFallback<T extends Record<string, unknown>>(
   return result as T;
 }
 
+let mergedTa: Dictionary | null = null;
+
+function getTamilDictionary(): Dictionary {
+  if (!mergedTa) {
+    mergedTa = mergeWithFallback(en, ta as Record<string, unknown>);
+  }
+  return mergedTa;
+}
+
 export const dictionaries: Record<Language, Dictionary> = {
   en,
-  ta: mergeWithFallback(en, ta as Record<string, unknown>),
+  get ta() {
+    return getTamilDictionary();
+  },
 };
 
 export function getDictionary(lang: Language): Dictionary {
-  return dictionaries[lang] ?? dictionaries.en;
+  return lang === 'ta' ? getTamilDictionary() : en;
 }
 
 /**

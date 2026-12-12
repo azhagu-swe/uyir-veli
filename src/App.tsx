@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import plantsData from '../data/plants.json';
 import rulesData from '../data/rules.json';
 import { generateBioFencePlan } from './engine/recommend.ts';
@@ -18,11 +21,25 @@ import type {
   WaterAvailability,
 } from './types/index.ts';
 import { Header, type AppScreen } from './ui/components/Header.tsx';
-import { PrintReport } from './ui/components/PrintReport.tsx';
-import { DashboardScreen } from './ui/screens/DashboardScreen.tsx';
 import { HomeScreen } from './ui/screens/HomeScreen.tsx';
-import { BookScreen } from './ui/screens/BookScreen.tsx';
-import { WizardScreen } from './ui/screens/WizardScreen.tsx';
+
+const WizardScreen = dynamic(
+  () => import('./ui/screens/WizardScreen.tsx').then((m) => m.WizardScreen),
+  { ssr: false }
+);
+const DashboardScreen = dynamic(
+  () =>
+    import('./ui/screens/DashboardScreen.tsx').then((m) => m.DashboardScreen),
+  { ssr: false }
+);
+const BookScreen = dynamic(
+  () => import('./ui/screens/BookScreen.tsx').then((m) => m.BookScreen),
+  { ssr: false }
+);
+const PrintReport = dynamic(
+  () => import('./ui/components/PrintReport.tsx').then((m) => m.PrintReport),
+  { ssr: false }
+);
 
 const CANONICAL_PLANTS = plantsData as PlantSpecies[];
 const CANONICAL_RULES = rulesData as RulesConfig;
@@ -179,63 +196,44 @@ function loadSavedInput(): UserInput {
 }
 
 export default function App() {
-  const sharedUrlInput = useMemo(() => parseSharedInputFromUrl(), []);
-  const isAutostart =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('autostart') === '1';
-
   const { lang, t, format } = useI18n();
   const [wizardStep, setWizardStep] = useState<1 | 2>(1);
-  const [screen, setScreen] = useState<AppScreen>(() => {
-    if (sharedUrlInput || isAutostart) return 'dashboard';
-    return 'home';
-  });
-
-  const [userInput, setUserInput] = useState<UserInput>(() =>
-    sharedUrlInput ? sharedUrlInput : loadSavedInput()
-  );
-  const [plan, setPlan] = useState<RecommendationResult | null>(() => {
-    if (sharedUrlInput) {
-      return generateBioFencePlan(
-        sharedUrlInput,
-        CANONICAL_PLANTS,
-        CANONICAL_RULES
-      );
-    }
-    if (isAutostart) {
-      return generateBioFencePlan(
-        DEFAULT_INPUT,
-        CANONICAL_PLANTS,
-        CANONICAL_RULES
-      );
-    }
-    return null;
-  });
+  const [screen, setScreen] = useState<AppScreen>('home');
+  const [userInput, setUserInput] = useState<UserInput>(DEFAULT_INPUT);
+  const [plan, setPlan] = useState<RecommendationResult | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   const isOnline = useOnlineStatus();
   const { swReady } = usePWAInstall();
-  const hasPlanRef = useRef(!!plan);
+  const hasPlanRef = useRef(false);
   hasPlanRef.current = !!plan;
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_INPUT_KEY, JSON.stringify(userInput));
-    } catch {
-      // Ignore storage failures
-    }
-  }, [userInput]);
+    const sharedUrlInput = parseSharedInputFromUrl();
+    const isAutostart =
+      new URLSearchParams(window.location.search).get('autostart') === '1';
 
-  const navigateWithHistory = useCallback((nextScreen: AppScreen) => {
-    setScreen(nextScreen);
-    if (typeof window !== 'undefined') {
-      window.history.pushState({ screen: nextScreen }, '');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    let initialScreen: AppScreen = 'home';
+    if (sharedUrlInput) {
+      setUserInput(sharedUrlInput);
+      setPlan(
+        generateBioFencePlan(sharedUrlInput, CANONICAL_PLANTS, CANONICAL_RULES)
+      );
+      initialScreen = 'dashboard';
+      setScreen('dashboard');
+    } else if (isAutostart) {
+      setUserInput(DEFAULT_INPUT);
+      setPlan(
+        generateBioFencePlan(DEFAULT_INPUT, CANONICAL_PLANTS, CANONICAL_RULES)
+      );
+      initialScreen = 'dashboard';
+      setScreen('dashboard');
+    } else {
+      setUserInput(loadSavedInput());
     }
-  }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.history.replaceState({ screen }, '');
+    setHydrated(true);
+    window.history.replaceState({ screen: initialScreen }, '');
 
     const handlePopState = (event: PopStateEvent) => {
       const target = (event.state as { screen?: AppScreen } | null)?.screen;
@@ -252,43 +250,64 @@ export default function App() {
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-    // Register once on mount; read latest plan availability via ref
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleSelectThinai = (thinai: ThinaiInput) => {
-    setUserInput((prev) => {
-      if (thinai === 'Unknown') {
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(STORAGE_INPUT_KEY, JSON.stringify(userInput));
+    } catch {
+      // Ignore storage failures
+    }
+  }, [userInput, hydrated]);
+
+  const navigateWithHistory = useCallback((nextScreen: AppScreen) => {
+    setScreen(nextScreen);
+    if (typeof window !== 'undefined') {
+      window.history.pushState({ screen: nextScreen }, '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleSelectThinai = useCallback(
+    (thinai: ThinaiInput) => {
+      setUserInput((prev) => {
+        if (thinai === 'Unknown') {
+          return {
+            ...prev,
+            thinai: 'Unknown',
+            soil: 'Red_Soil',
+            water: 'Low',
+          };
+        }
+        const meta = CANONICAL_RULES.thinais[thinai];
         return {
           ...prev,
-          thinai: 'Unknown',
-          soil: 'Red_Soil',
-          water: 'Low',
+          thinai,
+          soil: meta.default_soil,
+          water: meta.default_water,
         };
-      }
-      const meta = CANONICAL_RULES.thinais[thinai];
-      return {
-        ...prev,
-        thinai,
-        soil: meta.default_soil,
-        water: meta.default_water,
-      };
-    });
-    setWizardStep(1);
-    navigateWithHistory('wizard');
-  };
+      });
+      setWizardStep(1);
+      navigateWithHistory('wizard');
+    },
+    [navigateWithHistory]
+  );
 
-  const handleGeneratePlan = () => {
+  const userInputRef = useRef(userInput);
+  userInputRef.current = userInput;
+
+  const handleGeneratePlan = useCallback(() => {
     const generated = generateBioFencePlan(
-      userInput,
+      userInputRef.current,
       CANONICAL_PLANTS,
       CANONICAL_RULES
     );
     setPlan(generated);
     navigateWithHistory('dashboard');
-  };
+  }, [navigateWithHistory]);
 
-  const handleStartOver = () => {
+  const handleStartOver = useCallback(() => {
     setUserInput({
       thinai: 'Unknown',
       soil: 'Red_Soil',
@@ -300,12 +319,24 @@ export default function App() {
     setPlan(null);
     setWizardStep(1);
     navigateWithHistory('home');
-  };
+  }, [navigateWithHistory]);
 
-  const handleNavigate = (target: AppScreen) => {
-    if (target === 'dashboard' && !plan) return;
-    navigateWithHistory(target);
-  };
+  const handleNavigate = useCallback(
+    (target: AppScreen) => {
+      if (target === 'dashboard' && !hasPlanRef.current) return;
+      navigateWithHistory(target);
+    },
+    [navigateWithHistory]
+  );
+
+  const handleBackHome = useCallback(
+    () => handleNavigate('home'),
+    [handleNavigate]
+  );
+  const handleEditInputs = useCallback(
+    () => handleNavigate('wizard'),
+    [handleNavigate]
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-primary text-ink transition-colors duration-200">
@@ -336,7 +367,7 @@ export default function App() {
             onStepChange={setWizardStep}
             value={userInput}
             onChange={setUserInput}
-            onBackHome={() => handleNavigate('home')}
+            onBackHome={handleBackHome}
             onGenerate={handleGeneratePlan}
           />
         )}
@@ -353,7 +384,7 @@ export default function App() {
               input={userInput}
               result={plan}
               rules={CANONICAL_RULES}
-              onEditInputs={() => handleNavigate('wizard')}
+              onEditInputs={handleEditInputs}
               onStartOver={handleStartOver}
             />
             <PrintReport

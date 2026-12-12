@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import type { Dictionary } from '../../i18n/index.ts';
 import type {
@@ -18,7 +20,7 @@ interface PrintReportProps {
   rules: RulesConfig;
 }
 
-export const PrintReport: React.FC<PrintReportProps> = ({
+export const PrintReport: React.FC<PrintReportProps> = React.memo(({
   lang,
   t,
   input,
@@ -285,4 +287,4 @@ export const PrintReport: React.FC<PrintReportProps> = ({
       </footer>
     </section>
   );
-};
+});

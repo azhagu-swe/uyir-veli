@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { ArrowRight, Compass } from 'lucide-react';
 import type { Dictionary } from '../../i18n/index.ts';
@@ -25,7 +27,7 @@ const THINAI_ORDER: ThinaiId[] = [
   'Paalai',
 ];
 
-export const HomeScreen: React.FC<HomeScreenProps> = ({
+export const HomeScreen: React.FC<HomeScreenProps> = React.memo(({
   lang,
   rules,
   t,
@@ -171,4 +173,4 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </section>
     </main>
   );
-};
+});

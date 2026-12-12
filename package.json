@@ -4,33 +4,36 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "rm -rf dist",
-    "lint": "tsc --noEmit",
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "postbuild": "node scripts/generate-sw.mjs",
+    "preview": "npx serve out",
+    "clean": "node -e \"for (const d of ['.next','out','dist']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
+    "lint": "next typegen && tsc --noEmit",
     "validate:data": "tsx scripts/validate-data.ts",
     "test": "vitest run --configLoader native"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
     "lucide-react": "^0.546.0",
+    "next": "^16.5.1",
     "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
+    "react-dom": "^19.0.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.28.0",
+    "postcss": "^8.5.35",
+    "raw-loader": "^4.0.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1"
   }
 }

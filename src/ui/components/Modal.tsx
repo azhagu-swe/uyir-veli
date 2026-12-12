@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
@@ -97,6 +99,6 @@ export const Modal: React.FC<ModalProps> = ({
 
   // Portal to <body> so modals escape any ancestor stacking context
   // (e.g. the sticky header's backdrop-blur) and always cover the viewport.
-  if (typeof document === 'undefined') return dialog;
+  if (typeof document === 'undefined') return null;
   return createPortal(dialog, document.body);
 };

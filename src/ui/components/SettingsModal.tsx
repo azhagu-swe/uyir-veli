@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Check, Globe, Palette, RotateCcw } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext.tsx';

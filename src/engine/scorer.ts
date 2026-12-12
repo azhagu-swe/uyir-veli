@@ -12,6 +12,28 @@ export interface ScoredPlant {
   matched_benefits: SecondaryBenefit[];
 }
 
+interface PlantScoreIndex {
+  protection: Set<ThreatType>;
+  benefits: Set<SecondaryBenefit>;
+  zeroMaint: boolean;
+}
+
+const PLANT_INDEX_CACHE = new WeakMap<PlantSpecies, PlantScoreIndex>();
+
+function getPlantIndex(plant: PlantSpecies): PlantScoreIndex {
+  let entry = PLANT_INDEX_CACHE.get(plant);
+  if (!entry) {
+    const benefits = new Set(plant.secondary_benefits);
+    entry = {
+      protection: new Set(plant.protection_against),
+      benefits,
+      zeroMaint: benefits.has('Zero_Maintenance'),
+    };
+    PLANT_INDEX_CACHE.set(plant, entry);
+  }
+  return entry;
+}
+
 /**
  * Computes a deterministic 0–100 suitability score for a surviving species:
  * - Primary Threats match: up to +40 points
@@ -25,12 +47,19 @@ export function scorePlant(
   threats: ThreatType[],
   benefits: SecondaryBenefit[]
 ): ScoredPlant {
-  const matched_threats = threats.filter((t) =>
-    plant.protection_against.includes(t)
-  );
-  const matched_benefits = benefits.filter((b) =>
-    plant.secondary_benefits.includes(b)
-  );
+  const idx = getPlantIndex(plant);
+
+  const matched_threats: ThreatType[] = [];
+  for (let i = 0; i < threats.length; i++) {
+    const t = threats[i];
+    if (idx.protection.has(t)) matched_threats.push(t);
+  }
+
+  const matched_benefits: SecondaryBenefit[] = [];
+  for (let i = 0; i < benefits.length; i++) {
+    const b = benefits[i];
+    if (idx.benefits.has(b)) matched_benefits.push(b);
+  }
 
   // Threats (+40)
   const threatScore =
@@ -39,8 +68,12 @@ export function scorePlant(
       : 0;
 
   // Thinai suitability (+30 for primary flagship landscape, +24 for secondary match)
-  const thinaiIndex = plant.thinai_suitability.indexOf(resolvedThinai);
-  const thinaiScore = thinaiIndex === 0 ? 30 : thinaiIndex > 0 ? 24 : 0;
+  const thinaiScore =
+    plant.thinai_suitability[0] === resolvedThinai
+      ? 30
+      : plant.thinai_suitability.includes(resolvedThinai)
+        ? 24
+        : 0;
 
   // Secondary benefits (+20)
   const benefitScore =
@@ -50,7 +83,7 @@ export function scorePlant(
 
   // Low maintenance / establishment ease (+10)
   let maintenanceScore = 0;
-  if (plant.secondary_benefits.includes('Zero_Maintenance')) {
+  if (idx.zeroMaint) {
     maintenanceScore = 10;
   } else if (plant.water_requirement === 'Zero_to_Low') {
     maintenanceScore = 6;

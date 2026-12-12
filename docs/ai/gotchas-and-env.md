@@ -3,7 +3,7 @@
 ## Environment Variables
 | VAR | Required | Purpose | Source |
 | :--- | :--- | :--- | :--- |
-| `DISABLE_HMR` | Optional | When `'true'`, disables Vite HMR & sets `server.watch = null` | `vite.config.ts:120,122` |
+| `NEXT_PUBLIC_BASE_PATH` | Optional | Base path prefix (e.g. `/uyir-veli`) for GitHub Pages subpath deploy | `next.config.ts`, `src/app/layout.tsx`, `src/app/manifest.ts`, `SwRegister.tsx` |
 
 ## Cross-File Couplings & Ripple Effects
 - **Enum Sync:** Adding/renaming `ThinaiId`, `SoilType`, `WaterRequirement`, `WaterAvailability`, `SalinityTolerance`, `FenceLayer`, `ThreatType`, or `SecondaryBenefit` in `src/types/index.ts` requires updating: `schemas/plant.schema.json`, `data/plants.json` / `data/rules.json`, `WizardScreen.tsx` option arrays (`SOIL_OPTIONS`, `WATER_OPTIONS`, `THREAT_OPTIONS`, `BENEFIT_OPTIONS`), `src/App.tsx` (`VALID_*` sets), and `src/i18n/{ta,en}.json`.
@@ -17,6 +17,4 @@
 - **CI Lockfile Mismatch:** `.github/workflows/ci.yml` runs `npm ci`, which requires `package-lock.json`, whereas only `bun.lock` is checked into the repo.
 - **`vitest` Vite 8 Config Loader Failure:** Running bare `npm run test` (`vitest run`) fails at startup with `TypeError: Cannot read properties of undefined (reading 'config')` under Vite `8.4.2` + Vitest `5.1.2`. Run `npx vitest run --configLoader native` instead.
 - **Windows `clean` Script:** `package.json:scripts.clean` uses `rm -rf dist server.js` (fails in Windows `cmd`/PowerShell).
-- **Dead Vite Asset Hook:** `vite.config.ts:copy-unbundled-src-assets` copies `src/assets` (which does not exist). `VitePWA` `devOptions.enabled: true` writes `dev-dist/` (gitignored).
-- **Dormant Filter Branches:** `src/engine/filter.ts` checks `water_requirement==='High'` and `salinity_tolerance==='None'`, both currently absent (`0` species) in `data/plants.json`.
-- **Offline Fonts:** `index.html` loads `Noto Sans Tamil` & `Inter` from `fonts.googleapis.com`; requires one online visit for Workbox `CacheFirst` population before true offline font rendering.
+- **Offline Fonts:** `src/app/layout.tsx` loads `Noto Sans Tamil` & `Inter` from `fonts.googleapis.com`; requires one online visit for Workbox `CacheFirst` population before true offline font rendering.

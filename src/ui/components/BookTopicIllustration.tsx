@@ -603,11 +603,11 @@ const ILLUSTRATIONS: Record<string, React.FC> = {
   '07': ResilientFarmstead,
 };
 
-export const BookTopicIllustration: React.FC<{ topic: string }> = ({ topic }) => {
+export const BookTopicIllustration: React.FC<{ topic: string }> = React.memo(({ topic }) => {
   const Illustration = ILLUSTRATIONS[topic] ?? ThreeTierOverview;
   return (
     <figure className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-surface">
       <Illustration />
     </figure>
   );
-};
+});
