@@ -9,13 +9,17 @@ _Last updated: 2026-12-12_
 - No issues logged yet.
 
 ## Decisions
-- No decisions logged yet.
+- Refactor: refactor: migrate project from Vite to Next.js with App Router [scripts/raw-md-loader.cjs]
 
 ## Notes
 - No notes logged yet.
 
 ## Key files
-- No key files logged yet.
+- `scripts/raw-md-loader.cjs`
+- `next.config.ts`
+- `Next.js`
+- `package-lock.json`
+- `package.json`
 
 ## Open questions
 - None logged yet.
